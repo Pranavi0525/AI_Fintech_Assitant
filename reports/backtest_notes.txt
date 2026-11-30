@@ -1,0 +1,5 @@
+Survivorship bias: the universe is built from funds that exist TODAY; funds that were merged or closed are absent, and each fund is bucketed by today's category. Results are therefore optimistic.
+No look-ahead in ranking: at each rebalance only NAV/index data dated on or before that date is used. The universe membership itself, however, is chosen with today's knowledge (see above).
+No transaction costs, exit loads, taxes or slippage. Fund NAVs are net of expense ratio; the NIFTY 50 series is a price index (no dividends), which understates the benchmark.
+One historical path only; results depend heavily on the start year and say nothing certain about the future.
+Educational insights only, not licensed investment advice. Past performance does not guarantee future returns. This is not SEBI-registered advice.

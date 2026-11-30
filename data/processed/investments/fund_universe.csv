@@ -1,0 +1,33 @@
+scheme_code,scheme_name,amc,category,bucket,asset_class,isin,nav,nav_date,history_start,history_end,history_years,n_obs,history_source,history_verified,selection_order
+118479,BANDHAN LARGE CAP FUND,Bandhan Mutual Fund,Equity Scheme - Large Cap Fund,large_cap,equity,INF194K01Z44,96.261,2026-11-23,2013-01-02,2026-11-23,13.89,3428,cache,True,1
+118531,Franklin India Large Cap Fund,Franklin Templeton Mutual Fund,Equity Scheme - Large Cap Fund,large_cap,equity,INF090I01FN7,1203.2638,2026-11-23,2013-01-01,2026-11-23,13.89,3418,cache,True,2
+118617,Edelweiss Large Cap Fund,Edelweiss Mutual Fund,Equity Scheme - Large Cap Fund,large_cap,equity,INF754K01BW4,102.23,2026-11-23,2013-01-08,2026-11-23,13.87,3415,live,True,3
+118632,Nippon India Large Cap Fund,Nippon India Mutual Fund,Equity Scheme - Large Cap Fund,large_cap,equity,INF204K01XI3,104.9228,2026-11-23,2013-01-02,2026-11-23,13.89,3418,live,True,4
+118533,Franklin India Mid Cap Fund,Franklin Templeton Mutual Fund,Equity Scheme - Mid Cap Fund,mid_cap,equity,INF090I01FH9,3118.964,2026-11-23,2013-01-01,2026-11-23,13.89,3419,live,True,5
+118668,Nippon India Growth Mid Cap Fund,Nippon India Mutual Fund,Equity Scheme - Mid Cap Fund,mid_cap,equity,INF204K01E54,4886.9925,2026-11-23,2013-01-02,2026-11-23,13.89,3418,live,True,6
+118872,Taurus Mid Cap Fund,Taurus Mutual Fund,Equity Scheme - Mid Cap Fund,mid_cap,equity,INF044D01CA9,138.11,2026-11-23,2013-01-02,2026-11-23,13.89,3419,live,True,7
+118989,HDFC Mid Cap Fund,HDFC Mutual Fund,Equity Scheme - Mid Cap Fund,mid_cap,equity,INF179K01XQ0,231.351,2026-11-23,2013-01-01,2026-11-23,13.89,3419,live,True,8
+118525,Franklin India Small Cap Fund,Franklin Templeton Mutual Fund,Equity Scheme - Small Cap Fund,small_cap,equity,INF090I01IQ4,196.3299,2026-11-23,2013-01-01,2026-11-23,13.89,3419,live,True,9
+118778,Nippon India Small Cap Fund,Nippon India Mutual Fund,Equity Scheme - Small Cap Fund,small_cap,equity,INF204K01K15,202.0061,2026-11-23,2013-01-02,2026-11-23,13.89,3417,live,True,10
+119212,DSP Small Cap Fund,DSP Mutual Fund,Equity Scheme - Small Cap Fund,small_cap,equity,INF740K01QD1,244.379,2026-11-23,2013-01-02,2026-11-23,13.89,3420,live,True,11
+119556,Aditya Birla Sun Life Small Cap Fund,Aditya Birla Sun Life Mutual Fund,Equity Scheme - Small Cap Fund,small_cap,equity,INF209K01WN4,114.6515,2026-11-23,2013-01-07,2026-11-23,13.88,3414,live,True,12
+118482,BANDHAN Nifty 50 Index Fund,Bandhan Mutual Fund,Other Scheme - Index Funds,index,equity,INF194K012A8,56.8359,2026-11-23,2013-01-02,2026-11-23,13.89,3428,live,True,13
+118581,Franklin India NSE Nifty 50 Index Fund,Franklin Templeton Mutual Fund,Other Scheme - Index Funds,index,equity,INF090I01GS4,217.2,2026-11-23,2013-01-01,2026-11-23,13.89,3419,live,True,14
+118741,Nippon India Index Fund - Nifty 50 Plan,Nippon India Mutual Fund,Other Scheme - Index Funds,index,equity,INF204K01H36,46.8614,2026-11-23,2013-01-02,2026-11-23,13.89,3418,live,True,15
+118546,Franklin India Aggressive Hybrid Fund,Franklin Templeton Mutual Fund,Hybrid Scheme - Aggressive Hybrid Fund,hybrid,equity,INF090I01FZ1,313.5043,2026-11-23,2013-01-01,2026-11-23,13.89,3419,live,True,16
+118615,Edelweiss Balanced Advantage Fund,Edelweiss Mutual Fund,Hybrid Scheme - Dynamic Asset Allocation or Balanced Advantage,hybrid,equity,INF754K01BS2,63.44,2026-11-23,2013-01-22,2026-11-23,13.83,3405,live,True,17
+118968,HDFC Balanced Advantage Fund,HDFC Mutual Fund,Hybrid Scheme - Dynamic Asset Allocation or Balanced Advantage,hybrid,equity,INF179K01WA6,583.17,2026-11-23,2013-01-01,2026-11-23,13.89,3419,live,True,18
+119019,DSP Aggressive Hybrid Fund,DSP Mutual Fund,Hybrid Scheme - Aggressive Hybrid Fund,hybrid,equity,INF740K01NY4,413.954,2026-11-23,2013-01-02,2026-11-23,13.89,3421,live,True,19
+123693,Kotak Banking and PSU Debt Fund,Kotak Mahindra Mutual Fund,Debt Scheme - Banking and PSU Fund,debt_banking_psu,debt,INF174K01KH7,73.2019,2026-11-23,2013-08-14,2026-11-23,13.28,3204,live,True,20
+128629,HDFC Banking and PSU Debt Fund,HDFC Mutual Fund,Debt Scheme - Banking and PSU Fund,debt_banking_psu,debt,INF179KA1IZ7,25.5903,2026-11-23,2014-03-26,2026-11-23,12.66,3057,live,True,21
+118814,Nippon India Corporate Bond Fund,Nippon India Mutual Fund,Debt Scheme - Corporate Bond Fund,debt_corporate_bond,debt,INF204K01C15,67.5775,2026-11-23,2013-01-02,2026-11-23,13.89,3353,live,True,22
+118987,HDFC Corporate Bond Fund,HDFC Mutual Fund,Debt Scheme - Corporate Bond Fund,debt_corporate_bond,debt,INF179K01XD8,35.3152,2026-11-23,2013-01-01,2026-11-23,13.89,3356,live,True,23
+119226,DSP Short Term Fund,DSP Mutual Fund,Debt Scheme - Short Duration Fund,debt_short_duration,debt,INF740K01NJ5,54.2207,2026-11-23,2013-01-02,2026-11-23,13.89,3362,live,True,24
+119498,Aditya Birla Sun Life Short Term Fund,Aditya Birla Sun Life Mutual Fund,Debt Scheme - Short Duration Fund,debt_short_duration,debt,INF209K01XK8,55.5903,2026-11-23,2013-01-02,2026-11-23,13.89,3355,live,True,25
+103734,Quantum Liquid Fund,Quantum Mutual Fund,Debt Scheme - Liquid Fund,liquid,liquid,INF082J01127,38.1586,2026-11-24,2006-04-09,2026-11-24,20.63,6106,live,True,26
+118364,BANDHAN LIQUID Fund,Bandhan Mutual Fund,Debt Scheme - Liquid Fund,liquid,liquid,INF194K01I60,3471.2807,2026-11-24,2013-01-01,2026-11-24,13.89,4370,live,True,27
+118506,Franklin India Money Market Fund,Franklin Templeton Mutual Fund,Debt Scheme - Money Market Fund,liquid,liquid,INF090I01GV8,56.7124,2026-11-23,2013-01-01,2026-11-23,13.89,3354,live,True,28
+118701,Nippon India Liquid Fund,Nippon India Mutual Fund,Debt Scheme - Liquid Fund,liquid,liquid,INF204K01ZH0,7041.4542,2026-11-24,2013-01-01,2026-11-24,13.89,4325,live,True,29
+105463,UTI - Gold Exchange Traded Fund,UTI Mutual Fund,Exchange Traded Funds (ETFs) - Gold ETF,gold,gold,INF789F1AUX7,104.493,2026-11-23,2007-04-13,2026-11-23,19.61,4826,live,True,30
+118663,Nippon India Gold Savings Fund,Nippon India Mutual Fund,Other Scheme - FoF Domestic,gold,gold,INF204K01YC4,49.6588,2026-11-23,2013-01-02,2026-11-23,13.89,3418,live,True,31
+119781,Kotak Gold Fund,Kotak Mahindra Mutual Fund,Other Scheme - FoF Domestic,gold,gold,INF174K01MP6,50.3092,2026-11-23,2013-01-02,2026-11-23,13.89,3369,live,True,32

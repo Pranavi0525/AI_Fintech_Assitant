@@ -1,0 +1,10 @@
+# Run after downloading the GGUF from Colab (put it next to this file):
+#   ollama create finavatar-qwen -f ollama/Modelfile
+FROM ./finavatar-qwen-q4_k_m.gguf
+PARAMETER temperature 0
+PARAMETER num_ctx 2048
+PARAMETER stop "<|im_end|>"
+TEMPLATE """{{- range .Messages }}<|im_start|>{{ .Role }}
+{{ .Content }}<|im_end|>
+{{ end }}<|im_start|>assistant
+"""

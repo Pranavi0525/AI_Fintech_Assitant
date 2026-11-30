@@ -1,0 +1,58 @@
+{
+  "dataset": "paysim",
+  "best_model": "RandomForest",
+  "seed": 42,
+  "selection_rule": "highest validation PR-AUC",
+  "threshold_strategy": "f1",
+  "min_precision": 0.5,
+  "threshold": 0.7928755325456737,
+  "review_threshold": 0.012856171336655285,
+  "splits": {
+    "train": {
+      "rows": 4433703,
+      "fraud": 3633,
+      "time_min": 1.0,
+      "time_max": 322.0
+    },
+    "val": {
+      "rows": 973173,
+      "fraud": 570,
+      "time_min": 323.0,
+      "time_max": 377.0
+    },
+    "test": {
+      "rows": 955744,
+      "fraud": 4010,
+      "time_min": 378.0,
+      "time_max": 743.0
+    }
+  },
+  "validation": {
+    "pr_auc": 1.0,
+    "roc_auc": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "confusion_matrix": {
+      "tn": 972603,
+      "fp": 0,
+      "fn": 0,
+      "tp": 570
+    },
+    "fraud_rate": 0.0005857129205187567
+  },
+  "test": {
+    "pr_auc": 0.9999950576668475,
+    "roc_auc": 0.9999999787761064,
+    "precision": 1.0,
+    "recall": 0.9957605985037407,
+    "f1": 0.9978757965762839,
+    "confusion_matrix": {
+      "tn": 951734,
+      "fp": 0,
+      "fn": 17,
+      "tp": 3993
+    },
+    "fraud_rate": 0.004195684199953125
+  }
+}

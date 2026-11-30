@@ -1,0 +1,97 @@
+{
+  "full_feature_transfer": "not possible: feature schemas cannot be aligned",
+  "restricted_check": "transaction amount percentile only",
+  "skipped": {},
+  "results": [
+    {
+      "train_on": "ulb",
+      "test_on": "ulb",
+      "kind": "in-domain reference",
+      "features": "amount percentile only",
+      "pr_auc": 0.0028769832703480444,
+      "chance_pr_auc": 0.0012171145023874169,
+      "lift_over_chance": 2.3637737161990358,
+      "roc_auc": 0.7389339253266418
+    },
+    {
+      "train_on": "ulb",
+      "test_on": "paysim",
+      "kind": "cross-dataset",
+      "features": "amount percentile only",
+      "pr_auc": 0.011877908108127498,
+      "chance_pr_auc": 0.004195684199953125,
+      "lift_over_chance": 2.8309823957342166,
+      "roc_auc": 0.7035252202244925
+    },
+    {
+      "train_on": "ulb",
+      "test_on": "ieee",
+      "kind": "cross-dataset",
+      "features": "amount percentile only",
+      "pr_auc": 0.04214734221885587,
+      "chance_pr_auc": 0.03480430340592226,
+      "lift_over_chance": 1.2109807723284047,
+      "roc_auc": 0.5454135791640978
+    },
+    {
+      "train_on": "paysim",
+      "test_on": "ulb",
+      "kind": "cross-dataset",
+      "features": "amount percentile only",
+      "pr_auc": 0.0015293405487630607,
+      "chance_pr_auc": 0.0012171145023874169,
+      "lift_over_chance": 1.2565297231798656,
+      "roc_auc": 0.44770665686020017
+    },
+    {
+      "train_on": "paysim",
+      "test_on": "paysim",
+      "kind": "in-domain reference",
+      "features": "amount percentile only",
+      "pr_auc": 0.04292210613310875,
+      "chance_pr_auc": 0.004195684199953125,
+      "lift_over_chance": 10.230061198025409,
+      "roc_auc": 0.7936399176571617
+    },
+    {
+      "train_on": "paysim",
+      "test_on": "ieee",
+      "kind": "cross-dataset",
+      "features": "amount percentile only",
+      "pr_auc": 0.036439144848862605,
+      "chance_pr_auc": 0.03480430340592226,
+      "lift_over_chance": 1.0469723937259483,
+      "roc_auc": 0.4854023251095392
+    },
+    {
+      "train_on": "ieee",
+      "test_on": "ulb",
+      "kind": "cross-dataset",
+      "features": "amount percentile only",
+      "pr_auc": 0.003713989887681583,
+      "chance_pr_auc": 0.0012171145023874169,
+      "lift_over_chance": 3.051471230025153,
+      "roc_auc": 0.6197060403507254
+    },
+    {
+      "train_on": "ieee",
+      "test_on": "paysim",
+      "kind": "cross-dataset",
+      "features": "amount percentile only",
+      "pr_auc": 0.005291967252477189,
+      "chance_pr_auc": 0.004195684199953125,
+      "lift_over_chance": 1.2612882667709624,
+      "roc_auc": 0.4828876778564257
+    },
+    {
+      "train_on": "ieee",
+      "test_on": "ieee",
+      "kind": "in-domain reference",
+      "features": "amount percentile only",
+      "pr_auc": 0.05847727933185204,
+      "chance_pr_auc": 0.03480430340592226,
+      "lift_over_chance": 1.680173817870511,
+      "roc_auc": 0.5991457372636434
+    }
+  ]
+}

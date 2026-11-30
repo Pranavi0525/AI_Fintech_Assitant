@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 247 248 250;
+  --surface: 255 255 255;
+  --line: 218 223 230;
+  --ink: 22 28 38;
+  --muted: 96 106 120;
+  --brand: 13 110 110;
+  --brand-ink: 255 255 255;
+  --ok: 18 120 62;
+  --warn: 160 98 0;
+  --bad: 186 36 36;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: 14 18 24;
+    --surface: 23 29 38;
+    --line: 48 58 72;
+    --ink: 232 236 242;
+    --muted: 150 160 175;
+    --brand: 70 180 175;
+    --brand-ink: 8 20 22;
+    --ok: 90 200 130;
+    --warn: 235 170 60;
+    --bad: 245 120 120;
+  }
+}
+html { color-scheme: light dark; }
+body { background: rgb(var(--bg)); color: rgb(var(--ink)); font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+:focus-visible { outline: 3px solid rgb(var(--brand)); outline-offset: 2px; border-radius: 4px; }
+.btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed; }
+.btn-primary { @apply btn bg-brand text-brand-ink hover:opacity-90; }
+.btn-ghost { @apply btn border border-line bg-surface text-ink hover:bg-bg; }
+.btn-danger { @apply btn bg-bad text-white hover:opacity-90; }
+.card { @apply rounded-xl border border-line bg-surface p-4 shadow-sm; }
+.input { @apply w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted; }
+.label { @apply mb-1 block text-sm font-medium; }
+.h1 { @apply text-2xl font-bold tracking-tight; }
+.h2 { @apply text-lg font-semibold; }
+.chip { @apply inline-flex items-center gap-1 rounded-full border border-line px-2 py-0.5 text-xs font-medium; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes talk { 0%,100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
+  .talking { animation: talk 0.35s infinite; transform-origin: center; }
+}

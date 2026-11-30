@@ -1,0 +1,16 @@
+band,strategy,start,end,years,cagr_pct,vol_pct,sharpe,max_drawdown_pct,final_value_inr,rebalances
+Conservative,Conservative portfolio,2016-01-01,2026-11-24,10.9,8.36,2.19,0.27,-6.04,239767,11
+Conservative,NIFTY 50 buy-and-hold (price index),2016-01-01,2026-11-24,10.9,11.21,14.04,0.25,-38.44,318335,11
+Conservative,Equal-weight all eligible funds,2016-01-01,2026-11-24,10.9,12.38,7.49,0.49,-21.06,356865,11
+Moderately Conservative,Moderately Conservative portfolio,2016-01-01,2026-11-24,10.9,9.35,3.82,0.35,-10.21,264856,11
+Moderately Conservative,NIFTY 50 buy-and-hold (price index),2016-01-01,2026-11-24,10.9,11.21,14.04,0.25,-38.44,318335,11
+Moderately Conservative,Equal-weight all eligible funds,2016-01-01,2026-11-24,10.9,12.38,7.49,0.49,-21.06,356865,11
+Moderate,Moderate portfolio,2016-01-01,2026-11-24,10.9,10.88,6.31,0.4,-17.36,308245,11
+Moderate,NIFTY 50 buy-and-hold (price index),2016-01-01,2026-11-24,10.9,11.21,14.04,0.25,-38.44,318335,11
+Moderate,Equal-weight all eligible funds,2016-01-01,2026-11-24,10.9,12.38,7.49,0.49,-21.06,356865,11
+Moderately Aggressive,Moderately Aggressive portfolio,2016-01-01,2026-11-24,10.9,12.8,9.18,0.45,-25.99,371604,11
+Moderately Aggressive,NIFTY 50 buy-and-hold (price index),2016-01-01,2026-11-24,10.9,11.21,14.04,0.25,-38.44,318335,11
+Moderately Aggressive,Equal-weight all eligible funds,2016-01-01,2026-11-24,10.9,12.38,7.49,0.49,-21.06,356865,11
+Aggressive,Aggressive portfolio,2016-01-01,2026-11-24,10.9,14.19,11.2,0.47,-31.41,424476,11
+Aggressive,NIFTY 50 buy-and-hold (price index),2016-01-01,2026-11-24,10.9,11.21,14.04,0.25,-38.44,318335,11
+Aggressive,Equal-weight all eligible funds,2016-01-01,2026-11-24,10.9,12.38,7.49,0.49,-21.06,356865,11

@@ -1,0 +1,112 @@
+{
+  "amfi_snapshot_date": "2026-11-24",
+  "total_scheme_rows": 14481,
+  "exclusions_all_rows_first_matching_reason": {
+    "regular_plan": 10105,
+    "idcw_or_dividend": 2363,
+    "excluded_name_pattern": 151,
+    "non_growth_option": 145
+  },
+  "rows_matching_a_bucket_rule": 1392,
+  "exclusions_inside_bucket_categories": {
+    "regular_plan": 812,
+    "idcw_or_dividend": 322,
+    "non_growth_option": 33,
+    "excluded_name_pattern": 24
+  },
+  "direct_growth_candidates_per_bucket": {
+    "liquid": 38,
+    "hybrid": 36,
+    "index": 35,
+    "small_cap": 25,
+    "large_cap": 23,
+    "mid_cap": 19,
+    "debt_corporate_bond": 12,
+    "gold": 6,
+    "debt_banking_psu": 4,
+    "debt_short_duration": 3
+  },
+  "selection_rule": "direct+growth only; per bucket order by scheme code ascending (older first), one fund per AMC first; accept if NAV history >= 3.1 years and last NAV within 10 days of the AMFI date",
+  "skipped": [
+    "bucket 'debt_low_duration': no direct-growth schemes matched rule 'debt scheme\\\\s*-\\\\s*low duration'"
+  ],
+  "bucket_results": {
+    "large_cap": {
+      "quota": 4,
+      "accepted": 4,
+      "rejected_short_history": 0,
+      "rejected_stale": 0,
+      "no_history": 0
+    },
+    "mid_cap": {
+      "quota": 4,
+      "accepted": 4,
+      "rejected_short_history": 0,
+      "rejected_stale": 0,
+      "no_history": 0
+    },
+    "small_cap": {
+      "quota": 4,
+      "accepted": 4,
+      "rejected_short_history": 0,
+      "rejected_stale": 0,
+      "no_history": 0
+    },
+    "index": {
+      "quota": 3,
+      "accepted": 3,
+      "rejected_short_history": 0,
+      "rejected_stale": 0,
+      "no_history": 0
+    },
+    "hybrid": {
+      "quota": 4,
+      "accepted": 4,
+      "rejected_short_history": 0,
+      "rejected_stale": 0,
+      "no_history": 0
+    },
+    "debt_banking_psu": {
+      "quota": 2,
+      "accepted": 2,
+      "rejected_short_history": 0,
+      "rejected_stale": 0,
+      "no_history": 0
+    },
+    "debt_corporate_bond": {
+      "quota": 2,
+      "accepted": 2,
+      "rejected_short_history": 0,
+      "rejected_stale": 0,
+      "no_history": 0
+    },
+    "debt_short_duration": {
+      "quota": 2,
+      "accepted": 2,
+      "rejected_short_history": 0,
+      "rejected_stale": 0,
+      "no_history": 0
+    },
+    "liquid": {
+      "quota": 4,
+      "accepted": 4,
+      "rejected_short_history": 0,
+      "rejected_stale": 0,
+      "no_history": 0
+    },
+    "gold": {
+      "quota": 3,
+      "accepted": 3,
+      "rejected_short_history": 0,
+      "rejected_stale": 0,
+      "no_history": 0
+    }
+  },
+  "universe_size": 32,
+  "universe_by_asset_class": {
+    "equity": 19,
+    "debt": 6,
+    "liquid": 4,
+    "gold": 3
+  }
+}

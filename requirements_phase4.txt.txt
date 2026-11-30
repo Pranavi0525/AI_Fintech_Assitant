@@ -1,0 +1,15 @@
+pypdf
+beautifulsoup4
+lxml
+requests
+fastembed
+rank-bm25
+numpy
+pandas
+pydantic
+fastapi
+uvicorn
+openai
+tqdm
+python-dotenv
+matplotlib

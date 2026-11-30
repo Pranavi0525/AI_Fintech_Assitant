@@ -1,0 +1,58 @@
+{
+  "dataset": "ulb",
+  "best_model": "RandomForest",
+  "seed": 42,
+  "selection_rule": "highest validation PR-AUC",
+  "threshold_strategy": "f1",
+  "min_precision": 0.5,
+  "threshold": 0.3122911675843204,
+  "review_threshold": 0.026377435017985194,
+  "splits": {
+    "train": {
+      "rows": 199364,
+      "fraud": 384,
+      "time_min": 0.0,
+      "time_max": 132928.0
+    },
+    "val": {
+      "rows": 42719,
+      "fraud": 56,
+      "time_min": 132929.0,
+      "time_max": 151327.0
+    },
+    "test": {
+      "rows": 42724,
+      "fraud": 52,
+      "time_min": 151328.0,
+      "time_max": 172792.0
+    }
+  },
+  "validation": {
+    "pr_auc": 0.8755842947300759,
+    "roc_auc": 0.9738607558908523,
+    "precision": 0.9782608695652174,
+    "recall": 0.8035714285714286,
+    "f1": 0.8823529411764706,
+    "confusion_matrix": {
+      "tn": 42662,
+      "fp": 1,
+      "fn": 11,
+      "tp": 45
+    },
+    "fraud_rate": 0.0013108921088976803
+  },
+  "test": {
+    "pr_auc": 0.7745354767913303,
+    "roc_auc": 0.9508901531539327,
+    "precision": 0.8297872340425532,
+    "recall": 0.75,
+    "f1": 0.7878787878787878,
+    "confusion_matrix": {
+      "tn": 42664,
+      "fp": 8,
+      "fn": 13,
+      "tp": 39
+    },
+    "fraud_rate": 0.0012171145023874169
+  }
+}

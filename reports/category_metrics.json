@@ -1,0 +1,158 @@
+{
+  "note": "Labels are PROXY labels derived from MCC; the dataset has no narration text. Features: merchant_id, city, state, chip/online, channel tokens. Amount is not a feature.",
+  "dataset": {
+    "rows_after_cleaning_debits": 124272,
+    "sample_fraction": 0.01,
+    "train_rows": 99417,
+    "test_rows": 24855,
+    "train_period": [
+      "2010-01-01 02:12:00",
+      "2017-12-05 07:51:00"
+    ],
+    "test_period": [
+      "2017-12-05 08:14:00",
+      "2019-10-31 21:54:00"
+    ],
+    "class_counts": {
+      "Transport & Travel": 30619,
+      "Groceries": 27161,
+      "Shopping": 20236,
+      "Food & Dining": 18852,
+      "Health": 8688,
+      "Transfers": 5595,
+      "Utilities & Bills": 5038,
+      "Other": 4464,
+      "Entertainment & Subscriptions": 3128,
+      "Investments": 491
+    },
+    "categories_with_no_rows": [
+      "Rent & Housing",
+      "Education",
+      "EMI & Loans",
+      "Income & Salary",
+      "Cash Withdrawal"
+    ]
+  },
+  "split": "time-based, latest 20% is test",
+  "primary_metric": "macro_f1",
+  "models": {
+    "baseline_majority_class": {
+      "accuracy": 0.2492456246228123,
+      "macro_f1": 0.03990338164251207,
+      "weighted_f1": 0.09945743282050384
+    },
+    "baseline_rules_only": {
+      "accuracy": 0.03528465097565882,
+      "macro_f1": 0.006827825139164623,
+      "weighted_f1": 0.002414668395624906
+    },
+    "LogisticRegression": {
+      "accuracy": 0.9285455642727821,
+      "macro_f1": 0.8610094649976666,
+      "weighted_f1": 0.9311892974728393,
+      "train_seconds": 168.0
+    },
+    "LinearSVC": {
+      "accuracy": 0.9301548984107826,
+      "macro_f1": 0.8624489600985686,
+      "weighted_f1": 0.932637313136886,
+      "train_seconds": 727.1
+    },
+    "SGD_modified_huber": {
+      "accuracy": 0.9345805672902836,
+      "macro_f1": 0.8824132831943722,
+      "weighted_f1": 0.93614727919534,
+      "train_seconds": 1.7
+    },
+    "hybrid_rules_then_SGD_modified_huber": {
+      "accuracy": 0.9329309997988332,
+      "macro_f1": 0.8818787560214384,
+      "weighted_f1": 0.9353481468317248
+    }
+  },
+  "best_model": "SGD_modified_huber",
+  "best_model_per_class": {
+    "Entertainment & Subscriptions": {
+      "precision": 0.7532656023222061,
+      "recall": 0.8398058252427184,
+      "f1-score": 0.7941851568477429,
+      "support": 618.0
+    },
+    "Food & Dining": {
+      "precision": 0.9372754904669798,
+      "recall": 0.9197396963123644,
+      "f1-score": 0.928424798138771,
+      "support": 3688.0
+    },
+    "Groceries": {
+      "precision": 0.9822156354205261,
+      "recall": 0.9707067008421824,
+      "f1-score": 0.976427255985267,
+      "support": 5462.0
+    },
+    "Health": {
+      "precision": 0.8596783139212424,
+      "recall": 0.8727477477477478,
+      "f1-score": 0.8661637328862811,
+      "support": 1776.0
+    },
+    "Investments": {
+      "precision": 0.7628865979381443,
+      "recall": 0.7115384615384616,
+      "f1-score": 0.736318407960199,
+      "support": 104.0
+    },
+    "Other": {
+      "precision": 0.6221238938053097,
+      "recall": 0.7997724687144482,
+      "f1-score": 0.6998506719761075,
+      "support": 879.0
+    },
+    "Shopping": {
+      "precision": 0.9414495744132061,
+      "recall": 0.9245187436676798,
+      "f1-score": 0.9329073482428115,
+      "support": 3948.0
+    },
+    "Transfers": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 1138.0
+    },
+    "Transport & Travel": {
+      "precision": 0.9830677290836654,
+      "recall": 0.9559322033898305,
+      "f1-score": 0.9693100908421312,
+      "support": 6195.0
+    },
+    "Utilities & Bills": {
+      "precision": 0.9064814814814814,
+      "recall": 0.9350525310410697,
+      "f1-score": 0.92054536906441,
+      "support": 1047.0
+    },
+    "accuracy": 0.9345805672902836,
+    "macro avg": {
+      "precision": 0.874844431885276,
+      "recall": 0.8929814378496502,
+      "f1-score": 0.8824132831943722,
+      "support": 24855.0
+    },
+    "weighted avg": {
+      "precision": 0.9388075380678566,
+      "recall": 0.9345805672902836,
+      "f1-score": 0.93614727919534,
+      "support": 24855.0
+    }
+  },
+  "weak_classes": [],
+  "rules_fire_rate_on_test": 0.0018105009052504525,
+  "unseen_merchant_holdout": {
+    "accuracy": 0.1380641060564787,
+    "macro_f1": 0.12297503648831364,
+    "weighted_f1": 0.1605217693523835
+  },
+  "seed": 42,
+  "trained_at": "2026-11-25T06:21:37"
+}

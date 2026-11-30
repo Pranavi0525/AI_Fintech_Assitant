@@ -1,0 +1,80 @@
+======================================================================
+fraud  http://127.0.0.1:8000
+  GET /health
+  POST /predict-fraud
+     body: {"transaction*": {}}
+     returns: {"model*": "string", "fraud_probability*": "number", "decision*": "string", "thresholds*": {}, "top_reasons*": ["Reason"], "missing_fields*": "integer"}
+======================================================================
+budget  http://127.0.0.1:8001
+  POST /categorize
+     body: {"txn_id": "string | null", "user_id": "string | null", "timestamp": "string | null", "amount*": "number | string", "direction": "string | null", "description": "string", "merchant": "string | null", "category": "string | null", "channel": "string | null", "balance_after": "number | string | null"}
+  POST /analyze
+     body: {"transactions*": ["TxnIn"], "limits": "{} | null", "limit_type": "string", "month": "string | null"}
+  POST /budget/check
+     body: {"limits*": {}, "transactions*": ["TxnIn"], "limit_type": "string", "month": "string | null"}
+  GET /health
+======================================================================
+investments  http://127.0.0.1:8002
+  GET /risk-questions
+  POST /risk-profile
+     body: {"age*": "string", "income_stability*": "string", "dependents*": "string", "horizon*": "string", "goal*": "string", "loss_tolerance*": "string", "experience*": "string", "emergency_fund*": "string"}
+  POST /recommend
+     body: {"answers": "RiskAnswers | null", "band": "string | null", "include_mean_variance": "boolean", "include_equity_sleeve_example": "boolean"}
+  POST /goal-plan
+     body: {"goal_amount*": "number", "years*": "number", "current_savings": "number", "monthly_sip": "number", "band": "string | null", "annual_return_pct": "number | null", "annual_volatility_pct": "number | null"}
+  GET /fund/{scheme_code}
+     param path: scheme_code*
+  GET /market-snapshot
+  GET /health
+======================================================================
+assistant  http://127.0.0.1:8003
+  POST /ask
+     body: {"question*": "string", "history": ["ChatTurn"], "source": "string | null", "top_k": "integer"}
+     returns: {"answer*": "string", "citations*": ["Citation"], "intent*": "string", "suggested_module": "string | null", "mode*": "string", "outcome*": "string", "latency_ms*": "number", "retrieved_chunk_ids*": ["string"], "rewritten_query": "string | null", "best_dense_score": "number | null", "fallback_reason": "string | null", "disclaimer*": "string"}
+  POST /retrieve
+     body: {"query*": "string", "source": "string | null", "top_k": "integer", "mode": "string"}
+  GET /sources
+  GET /health
+======================================================================
+payments  http://127.0.0.1:8004
+  POST /auth/register
+     body: {"username*": "string", "password*": "string", "full_name*": "string"}
+  POST /auth/login
+     body: {"username*": "string", "password*": "string"}
+  GET /accounts/me
+  GET /beneficiaries
+  POST /beneficiaries
+     body: {"name*": "string", "account_number*": "string"}
+  POST /payments/transfer
+     param header: Idempotency-Key*
+     body: {"beneficiary_id*": "integer", "amount*": "number | string", "description": "string | null"}
+  POST /payments/bill
+     param header: Idempotency-Key*
+     body: {"bill_id*": "integer"}
+  GET /transactions
+     param query: status
+     param query: type
+     param query: category
+     param query: date_from
+     param query: date_to
+     param query: limit
+     param query: offset
+  GET /transactions/{txn_id}
+     param path: txn_id*
+  POST /bills
+     body: {"biller*": "string", "amount*": "number | string", "due_date*": "string", "recurring": "boolean"}
+  GET /bills
+     param query: status
+  GET /reminders
+  POST /reminders/{reminder_id}/done
+     param path: reminder_id*
+  POST /admin/review/{txn_id}
+     param path: txn_id*
+     body: {"decision*": "string", "note": "string | null"}
+  POST /admin/reverse/{txn_id}
+     param path: txn_id*
+     body: {"reason": "string | null"}
+  GET /admin/audit
+     param query: limit
+  GET /admin/audit/verify
+  GET /health

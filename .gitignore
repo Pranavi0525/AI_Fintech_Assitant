@@ -1,0 +1,72 @@
+# Environment secrets
+.env.*
+!.env.example
+
+# Python environments and caches
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Frontend generated files
+node_modules/
+.next/
+out/
+
+# Local databases and logs
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Large model files
+*.safetensors
+*.pt
+*.pth
+*.gguf
+*.onnx
+*.bin
+checkpoints/
+outputs/
+
+# Large datasets and archives
+data.zip
+
+# OS files
+.DS_Store
+Thumbs.db
+# Never commit actual environment variables or secrets
+.env
+
+# Large, raw and potentially sensitive datasets
+data/raw/
+data/raw.zip
+data/cache/
+
+# Downloaded model caches and generated RAG indexes
+data/processed/rag/model_cache/
+data/processed/rag/chroma/
+data/processed/rag/embeddings.npy
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+# Local inspection and patch instructions
+inspect*_output.txt
+phase*_signatures.txt
+phase*_sources.txt
+sample_responses*.txt
+APPLY_ITEM*.txt
+NEW_FILES_ITEM*.txt
+REPLACE*.txt
+
+# Local archives
+*.zip
+# Generated build and database files
+*.tsbuildinfo
+*.db-shm
+*.db-wal
+
+# Generated RAG index
+data/processed/rag/bm25.pkl

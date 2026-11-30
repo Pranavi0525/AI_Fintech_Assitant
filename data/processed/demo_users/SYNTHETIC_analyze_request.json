@@ -1,0 +1,815 @@
+{
+  "_note": "SYNTHETIC DATA for demo only",
+  "transactions": [
+    {
+      "txn_id": "SYN-U1-00000",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-05-28 12:32:53",
+      "amount": 234.0,
+      "direction": "debit",
+      "description": "UPI-SWIGGY-swiggy@icici-HDFC0394115-203738354776-UPI",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00001",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-05-29 09:35:42",
+      "amount": 482.0,
+      "direction": "debit",
+      "description": "UPI/304991437336/Swiggy/swiggy@icici/Payment from PhonePe",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00002",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-05-29 10:45:34",
+      "amount": 1109.0,
+      "direction": "debit",
+      "description": "UPI/472719996179/BigBasket/bigbasket@hdfcbank/Payment from PhonePe",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00003",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-05-29 18:16:14",
+      "amount": 2373.0,
+      "direction": "debit",
+      "description": "ECOM PUR/INDIAN OIL/736134206421",
+      "channel": "card"
+    },
+    {
+      "txn_id": "SYN-U1-00004",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-05-30 20:33:52",
+      "amount": 2446.0,
+      "direction": "debit",
+      "description": "UPI/772373850598/8877176490@ybl/Sent using Paytm",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00005",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-01 07:41:06",
+      "amount": 85000.0,
+      "direction": "credit",
+      "description": "NEFT-N918648122-BARAD TECHNOLOGIES PVT LTD-SALARY JUN",
+      "channel": "netbanking"
+    },
+    {
+      "txn_id": "SYN-U1-00006",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-01 14:12:12",
+      "amount": 22000.0,
+      "direction": "debit",
+      "description": "IMPS-949992911760-MAANAS SHERE-HOUSE RENT JUN",
+      "channel": "netbanking"
+    },
+    {
+      "txn_id": "SYN-U1-00007",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-04 22:46:16",
+      "amount": 1291.0,
+      "direction": "debit",
+      "description": "UPI-BOOKMYSHOW-bms@icici-HDFC0458851-708828319313-UPI",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00008",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-05 16:04:21",
+      "amount": 10000.0,
+      "direction": "debit",
+      "description": "NACH-DR-ZERODHA COIN SIP-56154603",
+      "channel": "netbanking"
+    },
+    {
+      "txn_id": "SYN-U1-00009",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-07 07:40:44",
+      "amount": 582.0,
+      "direction": "debit",
+      "description": "UPI-DOMINO'S PIZZA-dominos@okaxis-HDFC0434589-166420980511-UPI",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00010",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-07 08:16:10",
+      "amount": 8500.0,
+      "direction": "debit",
+      "description": "NACH-DR-BAJAJ FINSERV BIKE LOAN EMI-97450125",
+      "channel": "netbanking"
+    },
+    {
+      "txn_id": "SYN-U1-00011",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-07 13:16:57",
+      "amount": 271.0,
+      "direction": "debit",
+      "description": "UPI/808404996326/Zomato/zomato@hdfcbank/Payment from PhonePe",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00012",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-08 13:15:02",
+      "amount": 637.0,
+      "direction": "debit",
+      "description": "UPI/775173700174/Swiggy/swiggy@icici/Payment from PhonePe",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00013",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-08 20:06:20",
+      "amount": 1524.0,
+      "direction": "debit",
+      "description": "UPI-APOLLO PHARMACY-apollopharmacy@ybl-HDFC0279454-642276035932-UPI",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00014",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-09 11:07:51",
+      "amount": 1931.4,
+      "direction": "debit",
+      "description": "UPI/646606442824/bescom@icici/BESCOM BILL PAYMENT/Payment from PhonePe",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00015",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-09 16:02:07",
+      "amount": 177.0,
+      "direction": "debit",
+      "description": "UPI/595452157084/Rapido/rapido@ybl/Payment from PhonePe",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00016",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-10 12:03:19",
+      "amount": 2715.0,
+      "direction": "debit",
+      "description": "UPI/880500292415/9706407247@ybl/Sent using Paytm",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00017",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-10 16:56:08",
+      "amount": 469.0,
+      "direction": "debit",
+      "description": "ECOM PUR/MCDONALD'S/301641981313",
+      "channel": "card"
+    },
+    {
+      "txn_id": "SYN-U1-00018",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-10 17:23:06",
+      "amount": 349.0,
+      "direction": "debit",
+      "description": "UPI/492222261841/jio@icici/JIO PREPAID RECHARGE/Payment from PhonePe",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00019",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-10 18:02:50",
+      "amount": 1952.0,
+      "direction": "debit",
+      "description": "UPI/187241974185/IRCTC/irctc@sbi/Payment from PhonePe",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00020",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-11 07:58:33",
+      "amount": 524.0,
+      "direction": "debit",
+      "description": "UPI/242103479274/Blinkit/blinkit@icici/Payment from PhonePe",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00021",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-11 20:34:01",
+      "amount": 1266.0,
+      "direction": "debit",
+      "description": "POS 40631XXXXXXXX0631 INDIAN OIL BENGALURU",
+      "channel": "card"
+    },
+    {
+      "txn_id": "SYN-U1-00022",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-11 21:20:19",
+      "amount": 1049.0,
+      "direction": "debit",
+      "description": "UPI/528566535544/actfibernet@icici/ACT FIBERNET/Payment from PhonePe",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00023",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-12 13:15:50",
+      "amount": 649.0,
+      "direction": "debit",
+      "description": "ECOM PUR/NETFLIX COM/975469531498",
+      "channel": "card"
+    },
+    {
+      "txn_id": "SYN-U1-00024",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-12 17:11:01",
+      "amount": 203.0,
+      "direction": "debit",
+      "description": "UPI/194673576853/Zomato/zomato@hdfcbank/Payment from PhonePe",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00025",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-12 21:27:27",
+      "amount": 2561.0,
+      "direction": "debit",
+      "description": "ECOM PUR/DECATHLON/219811875589",
+      "channel": "card"
+    },
+    {
+      "txn_id": "SYN-U1-00026",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-13 15:53:56",
+      "amount": 521.0,
+      "direction": "debit",
+      "description": "POS 40631XXXXXXXX0631 STARBUCKS COFFEE BENGALURU",
+      "channel": "card"
+    },
+    {
+      "txn_id": "SYN-U1-00027",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-15 11:28:02",
+      "amount": 597.0,
+      "direction": "debit",
+      "description": "UPI-BLINKIT-blinkit@icici-HDFC0955103-671302858867-UPI",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00028",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-15 14:35:20",
+      "amount": 1893.0,
+      "direction": "debit",
+      "description": "UPI/106783221468/8779728633@ybl/Sent using Paytm",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00029",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-15 18:19:27",
+      "amount": 119.0,
+      "direction": "debit",
+      "description": "UPI/299557129941/spotify@icici/SPOTIFY INDIA/AutoPay mandate",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00030",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-15 20:30:09",
+      "amount": 557.0,
+      "direction": "debit",
+      "description": "UPI/699899617657/Zomato/zomato@hdfcbank/Payment from PhonePe",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00031",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-16 10:42:46",
+      "amount": 668.0,
+      "direction": "debit",
+      "description": "POS 40631XXXXXXXX0631 STARBUCKS COFFEE BENGALURU",
+      "channel": "card"
+    },
+    {
+      "txn_id": "SYN-U1-00032",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-18 07:22:44",
+      "amount": 2393.0,
+      "direction": "debit",
+      "description": "POS 40631XXXXXXXX0631 INDIAN OIL BENGALURU",
+      "channel": "card"
+    },
+    {
+      "txn_id": "SYN-U1-00033",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-18 07:43:45",
+      "amount": 491.0,
+      "direction": "debit",
+      "description": "ECOM PUR/STARBUCKS COFFEE/220059943529",
+      "channel": "card"
+    },
+    {
+      "txn_id": "SYN-U1-00034",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-18 21:18:59",
+      "amount": 143.0,
+      "direction": "debit",
+      "description": "UPI/724316823734/Ola Cabs/olacabs@icici/Payment from PhonePe",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00035",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-20 17:31:51",
+      "amount": 1663.0,
+      "direction": "debit",
+      "description": "ECOM PUR/DMART/884369149384",
+      "channel": "card"
+    },
+    {
+      "txn_id": "SYN-U1-00036",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-21 13:47:42",
+      "amount": 1067.0,
+      "direction": "debit",
+      "description": "UPI-BIGBASKET-bigbasket@hdfcbank-HDFC0039877-171639758523-UPI",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00037",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-21 21:23:37",
+      "amount": 3790.0,
+      "direction": "debit",
+      "description": "ECOM PUR/DMART/463627652069",
+      "channel": "card"
+    },
+    {
+      "txn_id": "SYN-U1-00038",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-22 21:32:55",
+      "amount": 3773.0,
+      "direction": "credit",
+      "description": "UPI/392450478608/8284897980@ybl/Received from friend",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00039",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-23 15:09:41",
+      "amount": 734.0,
+      "direction": "debit",
+      "description": "UPI/594436904184/7461077159@ybl/Sent using Paytm",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00040",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-23 19:36:28",
+      "amount": 465.0,
+      "direction": "debit",
+      "description": "POS 40631XXXXXXXX0631 MCDONALD'S BENGALURU",
+      "channel": "card"
+    },
+    {
+      "txn_id": "SYN-U1-00041",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-23 22:48:00",
+      "amount": 821.0,
+      "direction": "debit",
+      "description": "UPI-ZEPTO-zepto@okaxis-HDFC0549880-355097444525-UPI",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00042",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-24 08:01:27",
+      "amount": 1847.0,
+      "direction": "debit",
+      "description": "UPI/111220999405/IRCTC/irctc@sbi/Payment from PhonePe",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00043",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-25 10:07:01",
+      "amount": 265.0,
+      "direction": "debit",
+      "description": "UPI/607138771777/Blinkit/blinkit@icici/Payment from PhonePe",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00044",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-25 13:47:22",
+      "amount": 149.0,
+      "direction": "debit",
+      "description": "UPI/418553278068/SANKARAN STORES/pradhan@okaxis/Payment from PhonePe",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00045",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-26 08:01:40",
+      "amount": 911.0,
+      "direction": "debit",
+      "description": "UPI/545735825146/BAHL STORES/varkey@okaxis/Payment from PhonePe",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00046",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-27 15:06:09",
+      "amount": 562.0,
+      "direction": "debit",
+      "description": "UPI-SWIGGY-swiggy@icici-HDFC0140218-436878496125-UPI",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00047",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-28 11:33:38",
+      "amount": 1397.0,
+      "direction": "debit",
+      "description": "UPI/450687137054/SARAF STORES/ramesh@okaxis/Payment from PhonePe",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00048",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-06-29 14:16:17",
+      "amount": 1054.0,
+      "direction": "debit",
+      "description": "UPI/177422856743/BigBasket/bigbasket@hdfcbank/Payment from PhonePe",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00049",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-01 09:24:19",
+      "amount": 85000.0,
+      "direction": "credit",
+      "description": "NEFT-N284399253-BARAD TECHNOLOGIES PVT LTD-SALARY JUL",
+      "channel": "netbanking"
+    },
+    {
+      "txn_id": "SYN-U1-00050",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-02 14:51:21",
+      "amount": 1544.0,
+      "direction": "debit",
+      "description": "UPI/124491708941/Myntra/myntra@icici/Payment from PhonePe",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00051",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-04 13:54:28",
+      "amount": 544.0,
+      "direction": "credit",
+      "description": "UPI/307583714677/7817780835@ybl/Received from friend",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00052",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-04 16:00:24",
+      "amount": 636.0,
+      "direction": "debit",
+      "description": "UPI/333333911157/Domino's Pizza/dominos@okaxis/Payment from PhonePe",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00053",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-04 21:12:33",
+      "amount": 200.0,
+      "direction": "debit",
+      "description": "UPI/772621331552/Uber India/uber@axisbank/Payment from PhonePe",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00054",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-05 11:33:52",
+      "amount": 22000.0,
+      "direction": "debit",
+      "description": "IMPS-871874617431-MAANAS SHERE-HOUSE RENT JUL",
+      "channel": "netbanking"
+    },
+    {
+      "txn_id": "SYN-U1-00055",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-05 18:52:05",
+      "amount": 10000.0,
+      "direction": "debit",
+      "description": "NACH-DR-ZERODHA COIN SIP-84065652",
+      "channel": "netbanking"
+    },
+    {
+      "txn_id": "SYN-U1-00056",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-06 10:24:48",
+      "amount": 170.0,
+      "direction": "debit",
+      "description": "UPI/182602368519/CHHABRA STORES/dash@okaxis/Payment from PhonePe",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00057",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-07 09:23:39",
+      "amount": 8500.0,
+      "direction": "debit",
+      "description": "NACH-DR-BAJAJ FINSERV BIKE LOAN EMI-49788667",
+      "channel": "netbanking"
+    },
+    {
+      "txn_id": "SYN-U1-00058",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-07 12:47:53",
+      "amount": 590.0,
+      "direction": "debit",
+      "description": "UPI/980366726032/Zepto/zepto@okaxis/Payment from PhonePe",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00059",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-08 20:50:13",
+      "amount": 1041.0,
+      "direction": "debit",
+      "description": "ECOM PUR/INDIAN OIL/912946495373",
+      "channel": "card"
+    },
+    {
+      "txn_id": "SYN-U1-00060",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-08 20:51:22",
+      "amount": 525.0,
+      "direction": "debit",
+      "description": "UPI/906147792279/Swiggy/swiggy@icici/Payment from PhonePe",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00061",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-09 08:29:26",
+      "amount": 1078.0,
+      "direction": "debit",
+      "description": "UPI/214277690401/Tata 1mg/1mg@icici/Payment from PhonePe",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00062",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-09 11:08:31",
+      "amount": 2109.57,
+      "direction": "debit",
+      "description": "UPI/223509576513/bescom@icici/BESCOM BILL PAYMENT/Payment from PhonePe",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00063",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-09 15:55:57",
+      "amount": 1468.0,
+      "direction": "debit",
+      "description": "ECOM PUR/DMART/350526721758",
+      "channel": "card"
+    },
+    {
+      "txn_id": "SYN-U1-00064",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-09 20:02:55",
+      "amount": 3548.0,
+      "direction": "debit",
+      "description": "UPI-FLIPKART-flipkart@axisbank-HDFC0761502-768747257834-UPI",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00065",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-10 18:17:03",
+      "amount": 349.0,
+      "direction": "debit",
+      "description": "UPI/411022680479/jio@icici/JIO PREPAID RECHARGE/Payment from PhonePe",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00066",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-11 20:53:35",
+      "amount": 567.0,
+      "direction": "debit",
+      "description": "UPI-ZOMATO-zomato@hdfcbank-HDFC0782081-784980986655-UPI",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00067",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-11 21:38:44",
+      "amount": 1049.0,
+      "direction": "debit",
+      "description": "UPI/264904311978/actfibernet@icici/ACT FIBERNET/Payment from PhonePe",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00068",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-12 18:20:53",
+      "amount": 649.0,
+      "direction": "debit",
+      "description": "ECOM PUR/NETFLIX COM/752807610199",
+      "channel": "card"
+    },
+    {
+      "txn_id": "SYN-U1-00069",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-13 13:27:35",
+      "amount": 351.0,
+      "direction": "debit",
+      "description": "UPI-SWIGGY-swiggy@icici-HDFC0549628-362683746098-UPI",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00070",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-13 18:14:45",
+      "amount": 448.0,
+      "direction": "debit",
+      "description": "UPI/435198231287/8932758407@ybl/Sent using Paytm",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00071",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-13 21:34:03",
+      "amount": 482.0,
+      "direction": "debit",
+      "description": "UPI/295061013371/Zepto/zepto@okaxis/Payment from PhonePe",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00072",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-15 07:09:52",
+      "amount": 119.0,
+      "direction": "debit",
+      "description": "UPI/868521131456/spotify@icici/SPOTIFY INDIA/AutoPay mandate",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00073",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-15 16:35:48",
+      "amount": 787.0,
+      "direction": "debit",
+      "description": "UPI/881193629698/BigBasket/bigbasket@hdfcbank/Payment from PhonePe",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00074",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-15 16:44:05",
+      "amount": 279.0,
+      "direction": "debit",
+      "description": "UPI/100536275155/Uber India/uber@axisbank/Payment from PhonePe",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00075",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-17 07:28:06",
+      "amount": 307.0,
+      "direction": "debit",
+      "description": "UPI/985948096843/Swiggy/swiggy@icici/Payment from PhonePe",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00076",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-17 14:20:14",
+      "amount": 392.0,
+      "direction": "debit",
+      "description": "ECOM PUR/MCDONALD'S/792472726239",
+      "channel": "card"
+    },
+    {
+      "txn_id": "SYN-U1-00077",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-17 21:32:09",
+      "amount": 96.0,
+      "direction": "debit",
+      "description": "UPI/534719039004/Ola Cabs/olacabs@icici/Payment from PhonePe",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00078",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-18 07:32:18",
+      "amount": 5000.0,
+      "direction": "debit",
+      "description": "ATM WDL 650442 BENGALURU",
+      "channel": "cash"
+    },
+    {
+      "txn_id": "SYN-U1-00079",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-19 07:36:19",
+      "amount": 1253.0,
+      "direction": "debit",
+      "description": "UPI-BIGBASKET-bigbasket@hdfcbank-HDFC0578475-101873573913-UPI",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00080",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-19 08:13:06",
+      "amount": 700.0,
+      "direction": "debit",
+      "description": "POS 40631XXXXXXXX0631 STARBUCKS COFFEE BENGALURU",
+      "channel": "card"
+    },
+    {
+      "txn_id": "SYN-U1-00081",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-22 18:24:13",
+      "amount": 1728.0,
+      "direction": "debit",
+      "description": "UPI/909884433388/GODA STORES/bhardwaj@okaxis/Payment from PhonePe",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00082",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-22 18:39:26",
+      "amount": 633.0,
+      "direction": "debit",
+      "description": "UPI-DOMINO'S PIZZA-dominos@okaxis-HDFC0096910-363332744899-UPI",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00083",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-24 19:06:21",
+      "amount": 3154.0,
+      "direction": "debit",
+      "description": "ECOM PUR/DMART/497615403400",
+      "channel": "card"
+    },
+    {
+      "txn_id": "SYN-U1-00084",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-24 21:46:48",
+      "amount": 217.0,
+      "direction": "debit",
+      "description": "UPI/115431729285/PRASHAD STORES/dube@okaxis/Payment from PhonePe",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00085",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-27 21:02:00",
+      "amount": 2864.0,
+      "direction": "debit",
+      "description": "UPI/403364929369/7351811789@ybl/Sent using Paytm",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00086",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-28 08:30:25",
+      "amount": 219.0,
+      "direction": "debit",
+      "description": "ECOM PUR/MCDONALD'S/163797371192",
+      "channel": "card"
+    },
+    {
+      "txn_id": "SYN-U1-00087",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-29 10:56:30",
+      "amount": 292.0,
+      "direction": "debit",
+      "description": "POS 40631XXXXXXXX0631 STARBUCKS COFFEE BENGALURU",
+      "channel": "card"
+    },
+    {
+      "txn_id": "SYN-U1-00088",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-29 14:41:01",
+      "amount": 2036.0,
+      "direction": "debit",
+      "description": "UPI-BIGBASKET-bigbasket@hdfcbank-HDFC0172204-598327505827-UPI",
+      "channel": "UPI"
+    },
+    {
+      "txn_id": "SYN-U1-00089",
+      "user_id": "SYNTHETIC_USER_1",
+      "timestamp": "2026-07-29 21:45:40",
+      "amount": 531.0,
+      "direction": "debit",
+      "description": "UPI/700118999221/Zomato/zomato@hdfcbank/Payment from PhonePe",
+      "channel": "UPI"
+    }
+  ]
+}

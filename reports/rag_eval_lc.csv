@@ -1,0 +1,6 @@
+system,n_in_scope,n_oos,hit@1_source,hit@1_file,hit@3_source,hit@3_file,hit@5_source,hit@5_file,refusal_accuracy,refusal_accuracy_strict,false_refusal_rate,citation_rate,faithfulness,faithfulness_n,faithfulness_method,generated_answers,mean_latency_ms,mrr_file,mean_retrieval_ms
+baseline_dense,40,8,0.95,0.95,0.95,0.95,0.975,0.975,1.0,1.0,0.025,1.0,0.512,35,llm_judge,35,27523.2,0.955,
+baseline_hybrid,40,8,0.975,0.975,0.975,0.975,1.0,0.975,1.0,1.0,0.025,1.0,0.4636,33,llm_judge,33,26833.7,0.975,
+lc_dense,40,8,0.95,0.95,0.95,0.95,0.975,0.975,1.0,1.0,0.0,1.0,,0,n/a (no generated answers),0,27.8,0.955,28.0
+lc_hybrid,40,8,0.975,0.975,0.975,0.975,1.0,0.975,1.0,1.0,0.0,1.0,,0,n/a (no generated answers),0,28.5,0.975,30.8
+lc_rerank,40,8,0.975,0.975,0.975,0.975,1.0,1.0,1.0,1.0,0.0,1.0,,0,n/a (no generated answers),0,1562.8,0.9812,1662.3

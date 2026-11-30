@@ -1,0 +1,110 @@
+mcc,description,category,mapped_by,rows_in_sample
+5815,"Digital Goods - Media, Books, Apps",Entertainment & Subscriptions,explicit,619
+5816,Digital Goods - Games,Entertainment & Subscriptions,explicit,22
+7801,"Athletic Fields, Commercial Sports",Entertainment & Subscriptions,keyword-low-confidence,184
+7802,"Recreational Sports, Clubs",Entertainment & Subscriptions,keyword-low-confidence,162
+7832,Motion Picture Theaters,Entertainment & Subscriptions,explicit,1415
+7922,Theatrical Producers,Entertainment & Subscriptions,explicit,373
+7995,"Betting (including Lottery Tickets, Casinos)",Entertainment & Subscriptions,explicit,304
+7996,"Amusement Parks, Carnivals, Circuses",Entertainment & Subscriptions,explicit,110
+5812,Eating Places and Restaurants,Food & Dining,explicit,10206
+5813,Drinking Places (Alcoholic Beverages),Food & Dining,explicit,2493
+5814,Fast Food Restaurants,Food & Dining,explicit,5024
+5921,"Package Stores, Beer, Wine, Liquor",Food & Dining,explicit-low-confidence,1326
+5411,"Grocery Stores, Supermarkets",Groceries,explicit,15749
+5499,Miscellaneous Food Stores,Groceries,explicit,14712
+5912,Drug Stores and Pharmacies,Health,explicit,7628
+8011,"Doctors, Physicians",Health,explicit,301
+8021,Dentists and Orthodontists,Health,explicit,333
+8041,Chiropractors,Health,explicit,111
+8043,"Optometrists, Optical Goods and Eyeglasses",Health,explicit,169
+8049,Podiatrists,Health,explicit,102
+8062,Hospitals,Health,explicit,30
+8099,Medical Services,Health,explicit,160
+6300,"Insurance Sales, Underwriting",Investments,explicit-low-confidence,498
+1711,"Heating, Plumbing, Air Conditioning Contractors",Other,default-low-confidence,24
+4214,Motor Freight Carriers and Trucking,Other,explicit,1071
+5045,"Computers, Computer Peripheral Equipment",Other,range,31
+5094,Precious Stones and Metals,Other,range,50
+5192,"Books, Periodicals, Newspapers",Other,range,104
+5193,"Florists Supplies, Nursery Stock and Flowers",Other,range,84
+7210,Laundry Services,Other,explicit,312
+7230,Beauty and Barber Shops,Other,explicit,1054
+7276,Tax Preparation Services,Other,explicit,46
+7349,Cleaning and Maintenance Services,Other,explicit,540
+7393,"Detective Agencies, Security Services",Other,explicit,127
+8111,Legal Services and Attorneys,Other,explicit,80
+8931,"Accounting, Auditing, and Bookkeeping Services",Other,explicit,39
+9402,Postal Services - Government Only,Other,explicit,959
+5211,Lumber and Building Materials,Shopping,explicit-low-confidence,1710
+5251,Hardware Stores,Shopping,explicit,377
+5261,Lawn and Garden Supply Stores,Shopping,explicit,79
+5300,Wholesale Clubs,Shopping,explicit-low-confidence,5897
+5310,Discount Stores,Shopping,explicit,2442
+5311,Department Stores,Shopping,explicit,4782
+5621,Women's Ready-To-Wear Stores,Shopping,explicit,107
+5651,Family Clothing Stores,Shopping,explicit,761
+5655,"Sports Apparel, Riding Apparel Stores",Shopping,explicit,169
+5661,Shoe Stores,Shopping,explicit,119
+5712,"Furniture, Home Furnishings, and Equipment Stores",Shopping,explicit,39
+5719,Miscellaneous Home Furnishing Stores,Shopping,explicit,855
+5722,Household Appliance Stores,Shopping,explicit,3
+5732,Electronics Stores,Shopping,explicit,88
+5733,Music Stores - Musical Instruments,Shopping,explicit,3
+5932,Antique Shops,Shopping,explicit,71
+5941,Sporting Goods Stores,Shopping,explicit,7
+5942,Book Stores,Shopping,explicit-low-confidence,2372
+5947,"Gift, Card, Novelty Stores",Shopping,explicit,25
+5970,"Artist Supply Stores, Craft Shops",Shopping,explicit,641
+5977,Cosmetic Stores,Shopping,explicit,56
+4829,Money Transfer,Transfers,explicit,5889
+3000,Steelworks,Transport & Travel,range,31
+3001,Steel Products Manufacturing,Transport & Travel,range,30
+3005,Miscellaneous Metal Fabrication,Transport & Travel,range,3
+3006,Miscellaneous Fabricated Metal Products,Transport & Travel,range,2
+3007,Coated and Laminated Products,Transport & Travel,range,7
+3008,Steel Drums and Barrels,Transport & Travel,range,3
+3009,Fabricated Structural Metal Products,Transport & Travel,range,2
+3058,"Tools, Parts, Supplies Manufacturing",Transport & Travel,range,30
+3066,Miscellaneous Metals,Transport & Travel,range,34
+3075,"Bolt, Nut, Screw, Rivet Manufacturing",Transport & Travel,range,5
+3132,Leather Goods,Transport & Travel,range,40
+3144,Floor Covering Stores,Transport & Travel,range,4
+3174,Upholstery and Drapery Stores,Transport & Travel,range,21
+3256,"Brick, Stone, and Related Materials",Transport & Travel,range,30
+3260,Pottery and Ceramics,Transport & Travel,range,39
+3359,Non-Ferrous Metal Foundries,Transport & Travel,range,95
+3387,"Electroplating, Plating, Polishing Services",Transport & Travel,range,92
+3389,Non-Precious Metal Services,Transport & Travel,range,100
+3390,Miscellaneous Metalwork,Transport & Travel,range,100
+3393,Heat Treating Metal Services,Transport & Travel,range,102
+3395,Welding Repair,Transport & Travel,range,76
+3405,Ironwork,Transport & Travel,range,74
+3504,Gardening Supplies,Transport & Travel,range,151
+3509,Industrial Equipment and Supplies,Transport & Travel,range,180
+3596,Miscellaneous Machinery and Parts Manufacturing,Transport & Travel,range,149
+3640,"Lighting, Fixtures, Electrical Supplies",Transport & Travel,range,161
+3684,Semiconductors and Related Devices,Transport & Travel,range,167
+3722,Passenger Railways,Transport & Travel,range,179
+3730,Ship Chandlers,Transport & Travel,range,159
+3771,Railroad Passenger Transport,Transport & Travel,range,141
+3775,Railroad Freight,Transport & Travel,range,163
+4111,Local and Suburban Commuter Transportation,Transport & Travel,explicit,828
+4112,Passenger Railways,Transport & Travel,explicit,30
+4121,Taxicabs and Limousines,Transport & Travel,explicit,4937
+4131,Bus Lines,Transport & Travel,explicit,29
+4411,Cruise Lines,Transport & Travel,explicit,3
+4511,Airlines,Transport & Travel,explicit,30
+4722,Travel Agencies,Transport & Travel,explicit,297
+4784,Tolls and Bridge Fees,Transport & Travel,explicit,6773
+5533,Automotive Parts and Accessories Stores,Transport & Travel,explicit,9
+5541,Service Stations,Transport & Travel,explicit,14128
+7011,"Lodging - Hotels, Motels, Resorts",Transport & Travel,explicit,166
+7531,Automotive Body Repair Shops,Transport & Travel,explicit,8
+7538,Automotive Service Shops,Transport & Travel,explicit,4823
+7542,Car Washes,Transport & Travel,explicit,373
+7549,Towing Services,Transport & Travel,explicit,14
+3780,Computer Network Services,Utilities & Bills,explicit-low-confidence,130
+4814,Telecommunication Services,Utilities & Bills,explicit,2139
+4899,"Cable, Satellite, and Other Pay Television Services",Utilities & Bills,explicit-low-confidence,502
+4900,"Utilities - Electric, Gas, Water, Sanitary",Utilities & Bills,explicit,2426

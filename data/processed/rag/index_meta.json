@@ -1,0 +1,12 @@
+{
+  "backend": "fastembed",
+  "model": "BAAI/bge-small-en-v1.5",
+  "dim": 384,
+  "n_chunks": 267,
+  "chunk_ids_sha1": "464e5ca5651e7a6dde4d583ab010416e55fb9673",
+  "bm25_backend": "rank_bm25",
+  "seed": 42,
+  "built_at": "2026-11-25T06:09:16+00:00",
+  "python": "3.14.4",
+  "embed_seconds": 61.0
+}
