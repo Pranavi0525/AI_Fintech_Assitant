@@ -1,0 +1,235 @@
+{
+  "summary": {
+    "ok": true,
+    "n_folds": 23,
+    "n_test_rows": 5382,
+    "auc": 0.54084955309738,
+    "top_k": 5,
+    "no_leakage_check": true,
+    "base_rate": 0.4754738015607581,
+    "ml_top_hit_rate": 0.5202898550724638,
+    "lowvol_top_hit_rate": 0.5681159420289855,
+    "avg_worst_fall_all": -0.2286290775245515,
+    "avg_worst_fall_ml_top": -0.20985114701805702,
+    "avg_worst_fall_lowvol_top": -0.19762549184682895,
+    "n_dates": 138
+  },
+  "folds": [
+    {
+      "test_start": "2014-02-10",
+      "test_end": "2014-07-17",
+      "n_train": 964,
+      "n_test": 234,
+      "max_train_label_end_pos": 1008,
+      "test_start_pos": 1008,
+      "auc": 0.6110182370820669
+    },
+    {
+      "test_start": "2014-08-19",
+      "test_end": "2015-01-29",
+      "n_train": 1198,
+      "n_test": 234,
+      "max_train_label_end_pos": 1134,
+      "test_start_pos": 1134,
+      "auc": 0.5806618854229672
+    },
+    {
+      "test_start": "2015-03-02",
+      "test_end": "2015-08-04",
+      "n_train": 1432,
+      "n_test": 234,
+      "max_train_label_end_pos": 1260,
+      "test_start_pos": 1260,
+      "auc": 0.5574004192872117
+    },
+    {
+      "test_start": "2015-09-02",
+      "test_end": "2016-02-10",
+      "n_train": 1666,
+      "n_test": 234,
+      "max_train_label_end_pos": 1386,
+      "test_start_pos": 1386,
+      "auc": 0.590064858490566
+    },
+    {
+      "test_start": "2016-03-11",
+      "test_end": "2016-08-17",
+      "n_train": 1900,
+      "n_test": 234,
+      "max_train_label_end_pos": 1512,
+      "test_start_pos": 1512,
+      "auc": 0.4949413489736071
+    },
+    {
+      "test_start": "2016-09-19",
+      "test_end": "2017-02-20",
+      "n_train": 2134,
+      "n_test": 234,
+      "max_train_label_end_pos": 1638,
+      "test_start_pos": 1638,
+      "auc": 0.5360774818401937
+    },
+    {
+      "test_start": "2017-03-23",
+      "test_end": "2017-08-24",
+      "n_train": 2368,
+      "n_test": 234,
+      "max_train_label_end_pos": 1764,
+      "test_start_pos": 1764,
+      "auc": 0.7004559270516717
+    },
+    {
+      "test_start": "2017-09-25",
+      "test_end": "2018-02-27",
+      "n_train": 2602,
+      "n_test": 234,
+      "max_train_label_end_pos": 1890,
+      "test_start_pos": 1890,
+      "auc": 0.5804890693856389
+    },
+    {
+      "test_start": "2018-04-02",
+      "test_end": "2018-08-30",
+      "n_train": 2836,
+      "n_test": 234,
+      "max_train_label_end_pos": 2016,
+      "test_start_pos": 2016,
+      "auc": 0.6592271818787474
+    },
+    {
+      "test_start": "2018-10-03",
+      "test_end": "2019-03-08",
+      "n_train": 3070,
+      "n_test": 234,
+      "max_train_label_end_pos": 2142,
+      "test_start_pos": 2142,
+      "auc": 0.565952380952381
+    },
+    {
+      "test_start": "2019-04-10",
+      "test_end": "2019-09-17",
+      "n_train": 3304,
+      "n_test": 234,
+      "max_train_label_end_pos": 2268,
+      "test_start_pos": 2268,
+      "auc": 0.7381974248927039
+    },
+    {
+      "test_start": "2019-10-18",
+      "test_end": "2020-03-23",
+      "n_train": 3538,
+      "n_test": 234,
+      "max_train_label_end_pos": 2394,
+      "test_start_pos": 2394,
+      "auc": 0.3455000894614421
+    },
+    {
+      "test_start": "2020-04-27",
+      "test_end": "2020-09-23",
+      "n_train": 3772,
+      "n_test": 234,
+      "max_train_label_end_pos": 2520,
+      "test_start_pos": 2520,
+      "auc": 0.5661261815107969
+    },
+    {
+      "test_start": "2020-10-23",
+      "test_end": "2021-03-26",
+      "n_train": 4006,
+      "n_test": 234,
+      "max_train_label_end_pos": 2646,
+      "test_start_pos": 2646,
+      "auc": 0.3690061513377307
+    },
+    {
+      "test_start": "2021-04-30",
+      "test_end": "2021-09-30",
+      "n_train": 4240,
+      "n_test": 234,
+      "max_train_label_end_pos": 2772,
+      "test_start_pos": 2772,
+      "auc": 0.48806421348900236
+    },
+    {
+      "test_start": "2021-11-01",
+      "test_end": "2022-04-04",
+      "n_train": 4474,
+      "n_test": 234,
+      "max_train_label_end_pos": 2898,
+      "test_start_pos": 2898,
+      "auc": 0.5957880434782609
+    },
+    {
+      "test_start": "2022-05-06",
+      "test_end": "2022-10-06",
+      "n_train": 4708,
+      "n_test": 234,
+      "max_train_label_end_pos": 3024,
+      "test_start_pos": 3024,
+      "auc": 0.585
+    },
+    {
+      "test_start": "2022-11-07",
+      "test_end": "2023-04-11",
+      "n_train": 4942,
+      "n_test": 234,
+      "max_train_label_end_pos": 3150,
+      "test_start_pos": 3150,
+      "auc": 0.6354957160342718
+    },
+    {
+      "test_start": "2023-05-12",
+      "test_end": "2023-10-12",
+      "n_train": 5176,
+      "n_test": 234,
+      "max_train_label_end_pos": 3276,
+      "test_start_pos": 3276,
+      "auc": 0.5830109335576115
+    },
+    {
+      "test_start": "2023-11-13",
+      "test_end": "2024-04-22",
+      "n_train": 5410,
+      "n_test": 234,
+      "max_train_label_end_pos": 3402,
+      "test_start_pos": 3402,
+      "auc": 0.48421975452951493
+    },
+    {
+      "test_start": "2024-05-23",
+      "test_end": "2024-10-23",
+      "n_train": 5644,
+      "n_test": 234,
+      "max_train_label_end_pos": 3528,
+      "test_start_pos": 3528,
+      "auc": 0.6013513513513513
+    },
+    {
+      "test_start": "2024-11-25",
+      "test_end": "2025-04-29",
+      "n_train": 5878,
+      "n_test": 234,
+      "max_train_label_end_pos": 3654,
+      "test_start_pos": 3654,
+      "auc": 0.5052952503209243
+    },
+    {
+      "test_start": "2025-05-29",
+      "test_end": "2025-10-29",
+      "n_train": 6112,
+      "n_test": 234,
+      "max_train_label_end_pos": 3780,
+      "test_start_pos": 3780,
+      "auc": 0.43582089552238806
+    }
+  ],
+  "meta": {
+    "kind": "lightgbm",
+    "horizon": 252,
+    "dd_limit": 0.2,
+    "trained_through": "2025-10-29",
+    "n_rows": 6775,
+    "n_stocks": 39,
+    "limits": "Universe is today's large caps (survivorship bias). Past behaviour does not guarantee future behaviour. This estimates a probability, not a price."
+  }
+}

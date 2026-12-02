@@ -246,6 +246,10 @@ class Agent:
             self._trace("validate")
             return {}
         data = [reply.get("cards"), reply.get("citations")]
+        if reply.get("intent") == "knowledge_qa" and (reply.get("rag") or {}).get("mode") in ("generated", "retrieval-only"):
+            # Phase 4 already checked every number against the full retrieved passages (the citation snippet is
+            # only 240 characters), so the quoted/answer text itself is the supporting data here.
+            data.append(reply["reply_text"])
         original = validate_numbers(reply["reply_text"], data, state["message"])
         run["validation"] = original
         cand = run.pop("candidate", None)

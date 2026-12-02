@@ -183,3 +183,30 @@ def test_agent_validator_accepts_the_reply(tmp_path):
         assert out["agent"]["validation"]["status"] == "ok" and out["agent"]["validation"]["checked"] > 0
     finally:
         aio(ag.aclose())
+
+
+def test_foreign_market_not_answered_with_indian_allocation():
+    from src.phase6.intent import mentions_foreign_market
+    assert mentions_foreign_market("Give me the best two US stocks for next year")
+    assert mentions_foreign_market("should I buy Tesla shares")
+    assert not mentions_foreign_market("which mutual fund should I buy")
+    assert not mentions_foreign_market("what is a stock")
+
+
+def test_advice_requests_are_not_money_lookups():
+    from src.phase6.intent import route
+    q = "Looking at the income suggest me a good savings plan that gives high interest and less tenure period with liquidity"
+    assert route(q).intent != "my_money"
+    assert route("how much income did I get last month").intent == "my_money"
+
+
+def test_savings_product_questions_route_by_whether_they_are_about_my_money():
+    """Changed deliberately (savings planner): a savings-plan request that points at the user's OWN income now gets the
+    personalised plan, while textbook product questions still go to the documents."""
+    from src.phase6.intent import route
+    q = "Looking at the income suggest me a good savings plan that gives high interest and less tenure period with liquidity"
+    assert route(q).intent == "savings_plan"
+    for textbook in ("what is a liquid fund", "what is the interest rate on a fixed deposit", "what is a savings account"):
+        assert route(textbook).intent == "knowledge_qa", textbook
+    assert route("how much did I spend on groceries last month").intent == "my_money"
+    assert route("If I take a 10 lakh loan at 9% for 5 years, what is my EMI?").intent == "loan_emi"

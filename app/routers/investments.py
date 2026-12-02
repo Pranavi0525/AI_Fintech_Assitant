@@ -175,3 +175,22 @@ def market_snapshot():
     snap = dl.market_snapshot()
     dates = [snap[k]["date"] for k in ("index", "gold_etf") if snap.get(k)]
     return _wrap(snap, max(dates) if dates else "n/a (nothing cached)")
+
+
+class StockScreenRequest(BaseModel):
+    band: str
+    n: int = Field(default=5, ge=1, le=10)
+    savings_rate_pct: Optional[float] = Field(default=None, ge=-1000, le=100)
+
+
+@router.post("/screen-stocks")
+def screen_stocks(req: StockScreenRequest):
+    """Educational Indian large-cap stock SCREEN for a risk band (optionally lowered by the user's savings rate).
+    Reads cached prices only; run `python -m src.phase3.stock_screen --refresh` once to download them."""
+    from src.phase3 import stock_screen as ss
+    if req.band not in cfg.BAND_ORDER:
+        raise HTTPException(422, f"band must be one of {cfg.BAND_ORDER}")
+    try:
+        return ss.screen_from_cache(req.band, n=req.n, savings_rate_pct=req.savings_rate_pct)
+    except FileNotFoundError as exc:
+        raise HTTPException(409, str(exc))

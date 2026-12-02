@@ -205,10 +205,15 @@ def classify(q: str) -> str | None:
     return None
 
 
+# Asking for advice/products ("suggest a good savings plan looking at my income") is not a lookup of recorded figures.
+_ADVICE = re.compile(r"\b(?:suggest\w*|recommend\w*|advis\w*|advice|should i|plan|plans|scheme|schemes|best|good|better|"
+                     r"tenure|liquidity|interest rate|high interest|invest\w*|which)\b")
+
+
 def looks_like_money_question(q: str) -> bool:
     """For the intent router: a numeric question about the user's OWN money, with a scope the budget card can't answer."""
     q = " ".join(q.lower().replace("’", "'").split())
-    if _EVALUATIVE.search(q):
+    if _EVALUATIVE.search(q) or _ADVICE.search(q):
         return False
     kind = classify(q)
     if kind is None:

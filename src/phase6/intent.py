@@ -18,8 +18,46 @@ from decimal import Decimal, InvalidOperation
 
 from . import moneyq
 
+# Questions about overseas markets/stocks. The investments module only knows Indian mutual funds,
+# so these must NOT be answered with the Indian allocation.
+_FOREIGN_MARKET = re.compile(
+    r"\b(?:us|u\.s\.|usa|american|wall street|nyse|nasdaq|dow jones|s&p ?500|s and p 500|"
+    r"apple|tesla|nvidia|microsoft|amazon|google|alphabet|meta)\b.*\b(?:stocks?|shares?|equit(?:y|ies)|etfs?)\b"
+    r"|\b(?:stocks?|shares?|etfs?)\b.*\b(?:in the us|in america|on nasdaq|on nyse|on wall street)\b"
+    r"|\bus (?:stocks?|shares|equities|etfs?|market)\b|\bamerican (?:stocks?|shares|market)\b")
+
+
+_SAVINGS_PRODUCT = re.compile(
+    r"\b(?:savings? (?:plan|plans|scheme|schemes|account|option|options)|fixed deposits?|recurring deposits?|"
+    r"term deposits?|liquid funds?|high interest|interest rate|tenure|liquidity)\b")
+
+
+# "suggest me a savings plan / where should I park my surplus" about the user's OWN money -> the personalised planner.
+# A product word AND an ask AND a pointer to their own situation are all required, so textbook questions
+# ("what is a liquid fund", "what is the interest rate on an FD") still go to the documents.
+_PLAN_PRODUCT = re.compile(
+    r"\b(?:savings? (?:plan|plans|scheme|schemes|option|options|product|products)|fixed deposits?|recurring deposits?|rd|"
+    r"term deposits?|liquid funds?|high interest|emergency fund|park\w*|surplus|tenure|liquidity)\b")
+_PLAN_ASK = re.compile(
+    r"\b(?:suggest\w*|recommend\w*|advise|advice|plan|help me|best|good|where (?:should|can|do) i|what should i|"
+    r"which|right for|suit\w*|ideas?|options?)\b")
+_PLAN_OWN = re.compile(r"\b(?:my|i|i'm|im|i've|me|mine|income|salary|surplus|earn\w*|afford)\b")
+_PLAN_STRONG_OWN = re.compile(r"\b(?:my|income|salary|surplus|earn\w*|afford|i can save|i save)\b")
+
+# "which stocks suit me" style questions -> the educational screen; tip/timing questions stay refused (RAG advice redirect)
+_STOCK_WORDS = re.compile(r"\b(?:stocks?|shares|equities)\b")
+_STOCK_ASK = re.compile(r"\b(?:suggest\w*|recommend\w*|best|good|pick|which|suit\w*|right for|my profile|my risk|safe|stable|"
+                        r"low[- ]risk|should i (?:buy|invest)|worth)\b")
+_STOCK_TIMING = re.compile(r"\b(?:this week|today|tomorrow|right now|intraday|target|tips?|multibagger|double|guarantee\w*|"
+                           r"quick|short[- ]term trade|next year|next month)\b")
+
+
+def mentions_foreign_market(message: str) -> bool:
+    return bool(_FOREIGN_MARKET.search(message.lower()))
+
+
 INTENTS = ("knowledge_qa", "budget_help", "fraud_check", "investment_reco", "payments",
-           "reminders", "loan_emi", "my_money", "small_talk", "out_of_scope")
+           "reminders", "loan_emi", "my_money", "stock_screen", "savings_plan", "small_talk", "out_of_scope")
 
 
 @dataclass
@@ -222,6 +260,21 @@ def route(message: str) -> IntentResult:
             and not (knowledge_start and not has_digit and not t.startswith("compare")):
         return IntentResult("loan_emi", 0.85, "loan_rule")
 
+    # "looking at my income, suggest a savings plan ..." -> personalised plan from the user's own records
+    if _PLAN_PRODUCT.search(t) and _PLAN_ASK.search(t) and _PLAN_OWN.search(t) \
+            and (not knowledge_start or _PLAN_STRONG_OWN.search(t)):
+        return IntentResult("savings_plan", 0.85, "savings_plan_rule")
+
+    # product-type savings questions (savings plan / FD / RD / liquid fund, interest, tenure, liquidity) are
+    # answered from the documents, not from the user's own transactions.
+    if _SAVINGS_PRODUCT.search(t):
+        return IntentResult("knowledge_qa", 0.8, "savings_product_rule")
+
+    if not knowledge_start and _STOCK_WORDS.search(t) and (_STOCK_ASK.search(t) or _STOCK_TIMING.search(t)):
+        if _STOCK_TIMING.search(t):
+            return IntentResult("knowledge_qa", 0.8, "stock_tip_to_rag")
+        return IntentResult("stock_screen", 0.85, "stock_screen_rule")
+
     for i, rule in enumerate(_INVEST_RULES):
         if rule.search(t):
             return IntentResult("investment_reco", 0.85, f"invest_rule_{i}")
@@ -248,6 +301,7 @@ RAG_INTENT_ALIASES = {
     "reminders": "reminders", "reminder": "reminders",
     "loan_emi": "loan_emi", "loan": "loan_emi",
     "my_money": "my_money",
+    "savings_plan": "savings_plan",
 }
 
 
@@ -309,6 +363,14 @@ TEST_UTTERANCES: list[tuple[str, str]] = [
     ("how much did I spend on Swiggy this year", "my_money"),
     ("how much did I save last month", "my_money"),
     ("what is a savings account", "knowledge_qa"),
+    ("Looking at the income suggest me a good savings plan that gives high interest and less tenure period with liquidity", "savings_plan"),
+    ("where should I park my surplus money", "savings_plan"),
+    ("I can save 20000 a month, which is better a recurring deposit or a liquid fund", "savings_plan"),
+    ("suggest a good fixed deposit for me based on my income", "savings_plan"),
+    ("what is a liquid fund", "knowledge_qa"),
+    ("what is the interest rate on a fixed deposit", "knowledge_qa"),
+    ("explain the difference between a fixed deposit and a recurring deposit", "knowledge_qa"),
+    ("which fixed deposit has the highest interest rate", "knowledge_qa"),
     ("how can I increase my income", "out_of_scope"),
     ("home loan eligibility documents required", "knowledge_qa"),
 ]

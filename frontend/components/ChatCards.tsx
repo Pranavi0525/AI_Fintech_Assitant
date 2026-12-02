@@ -174,6 +174,102 @@ export function CardView({ card, token }: { card: ChatCard; token: string | null
       );
     }
 
+    case "savings_plan": {
+      const opts: Json[] = d.options ?? [];
+      const b: Json = d.basis;
+      const ef: Json = d.emergency_fund;
+      return (
+        <div className="rounded-lg border border-line p-3 text-sm space-y-2" role="group" aria-label="Savings plan">
+          <p className="font-semibold">Savings plan from your own records</p>
+          {b && (
+            <p className="text-xs text-muted">
+              {b.income_known
+                ? <>{b.period_label}: income about {inr(b.avg_income)}, spending about {inr(b.avg_spend)}, {b.avg_surplus < 0 ? `spending exceeds income by about ${inr(b.avg_shortfall)}` : `surplus about ${inr(b.avg_surplus)}`} a month
+                    {b.savings_rate_pct != null ? ` (${pct(b.savings_rate_pct)} saved)` : ""}.</>
+                : <>{b.period_label}: spending about {inr(b.avg_spend)} a month. No income recorded yet, so no surplus can be worked out.</>}
+            </p>
+          )}
+          {d.status === "ok" ? (
+            <>
+              <p>
+                Save <strong>{inr(d.monthly_saving?.amount)}</strong> a month for <strong>{d.tenure_months} months</strong>: {inr(d.total_deposited)} put aside.
+                {d.monthly_saving?.source === "recommended" ? ` That is ${d.monthly_saving.recommended_share_pct}% of your surplus.` : " (Amount you named.)"}
+              </p>
+              {(d.warnings ?? []).some((w: Json) => w.code === "requested_above_surplus") && (
+                <p role="status" className="text-xs">▲ The amount you named is above your average surplus.</p>
+              )}
+              {ef && (
+                <p role="status" className="text-xs">
+                  Safety first: {ef.months_of_spending} months of spending is {inr(ef.target)}, about {ef.months_to_build} months of this saving.
+                  {ef.fills_whole_plan ? " Keep it all easy to reach until that is built." : ""}
+                </p>
+              )}
+              <table className="w-full text-left">
+                <caption className="sr-only">What the monthly amount grows to, before tax</caption>
+                <thead className="text-xs text-muted"><tr>
+                  <th className="py-1 pr-2">Option</th><th className="pr-2 text-right">Rate</th><th className="pr-2 text-right">You get (typical)</th>
+                  <th className="pr-2 text-right">Range</th><th className="text-right">Access</th>
+                </tr></thead>
+                <tbody>{opts.map((o) => (
+                  <tr key={o.key} className="border-t border-line">
+                    <td className="py-1 pr-2">{o.label}{o.key === d.primary ? <span className="text-muted"> · best fit</span> : null}</td>
+                    <td className="pr-2 text-right">{o.rate_typical_pct}%{o.rate_you_set ? " (yours)" : ""}</td>
+                    <td className="pr-2 text-right">{inr(o.maturity_typical)}</td>
+                    <td className="pr-2 text-right">{o.rate_you_set ? "–" : `${inr(o.maturity_low)} to ${inr(o.maturity_high)}`}</td>
+                    <td className="text-right">{o.key === "recurring_deposit" ? "Locked in" : o.key === "liquid_fund" ? "Quick" : "Instant"}</td>
+                  </tr>))}</tbody>
+              </table>
+            </>
+          ) : (
+            <p>There is not enough surplus in your records to size a plan yet. Tell me how much you can save each month, or add your income.</p>
+          )}
+          <p className="text-xs text-muted">
+            Rates are assumptions, not quotes: type your own (for example &quot;recurring deposit at 7%&quot;). Before tax. Illustrative only.{" "}
+            <Link className="underline" href="/statements">Import a statement</Link> for a fuller picture.
+          </p>
+        </div>
+      );
+    }
+
+    case "stock_screen": {
+      const picks: Json[] = d.picks ?? [];
+      return (
+        <div className="rounded-lg border border-line p-3 text-sm space-y-2" role="group" aria-label="Educational stock screen">
+          <p className="font-semibold">Educational stock screen: {d.band_used} band</p>
+          {d.band_used !== d.band_requested && (
+            <p role="status" className="text-xs">▲ Band lowered from {d.band_requested}: {(d.cap_reasons ?? []).join(" ")}</p>
+          )}
+          {picks.length > 0 ? (
+            <table className="w-full text-left">
+              <caption className="sr-only">Stocks passing the {d.band_used} band limits, best match first</caption>
+              <thead className="text-xs text-muted"><tr>
+                <th className="py-1 pr-2">Stock</th><th className="pr-2 text-right">Score</th><th className="pr-2 text-right">Beta</th>
+                <th className="pr-2 text-right">Volatility</th><th className="pr-2 text-right">Worst fall</th><th className="pr-2 text-right">3y return</th><th className="text-right">Resilience</th>
+              </tr></thead>
+              <tbody>{picks.map((p) => (
+                <tr key={p.symbol} className="border-t border-line">
+                  <td className="py-1 pr-2">{p.name}<span className="text-muted"> · {p.sector}</span></td>
+                  <td className="pr-2 text-right">{p.score}</td><td className="pr-2 text-right">{Number(p.beta).toFixed(2)}</td>
+                  <td className="pr-2 text-right">{p.vol_pct}%</td><td className="pr-2 text-right">{p.drawdown_pct}%</td>
+                  <td className="pr-2 text-right">{p.cagr3y_pct}%</td>
+                  <td className="text-right">{p.resilience_pct != null ? `${p.resilience_pct}%` : "–"}</td>
+                </tr>))}</tbody>
+            </table>
+          ) : <p>No stock passes this band's limits in the price data available.</p>}
+          {picks.length > 0 && (
+            <details className="text-xs">
+              <summary className="cursor-pointer">Why these passed</summary>
+              <ul className="mt-1 list-disc pl-5">{picks.map((p) => <li key={p.symbol}>{p.name}: {(p.reasons ?? []).join("; ")}{(p.drivers ?? []).length > 0 ? ` Model drivers: ${(p.drivers ?? []).map((x: Json) => `${x.label} ${x.effect}`).join(", ")}.` : ""}</li>)}</ul>
+            </details>
+          )}
+          <p className="text-xs text-muted">
+            {d.passing} of {d.with_data} stocks with enough history pass; {d.universe_size} screened; prices as of {d.data_as_of}. Historical risk only: not a
+            recommendation to buy or sell.{d.ml?.used ? ` Resilience = model estimate that the worst fall over the next ${d.ml.horizon_days} trading days stays under ${d.ml.drawdown_limit_pct}% (walk-forward AUC ${d.ml.walk_forward_auc ?? "n/a"}).` : ""}{d.note ? ` ${d.note}` : ""}
+          </p>
+        </div>
+      );
+    }
+
     case "module_offline":
       return <p role="status" className="rounded-lg border border-bad/50 bg-bad/10 p-3 text-sm"><strong className="text-bad">▲ {d.label} module offline.</strong> {d.reason}. The other modules still work.</p>;
 

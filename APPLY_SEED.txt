@@ -1,0 +1,7 @@
+Seed a balanced demo user (copy over the same paths, keeping folders):
+  scripts\seed_demo_user.py          NEW
+  tests\test_seed_demo_user.py       NEW
+  frontend\components\ChatCards.tsx   REPLACE (no-income wording fix; includes the earlier savings_plan card)
+
+Run (gateway on 8010 and payments on 8004 must be running):
+  python scripts\seed_demo_user.py --username demo_balanced --password "Demo@12345" --profile balanced --reset

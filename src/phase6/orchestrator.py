@@ -36,14 +36,15 @@ import hashlib
 import json
 import re
 import time
+from datetime import date
 from decimal import Decimal, InvalidOperation
 from typing import Any
 
 from . import config
 from . import loan as loan_engine
-from . import moneyq, personal
+from . import moneyq, personal, savings_plan
 from .clients import AuthExpired, ModuleOffline, Registry, Reply, UpstreamError
-from .intent import IntentResult, extract_amount, normalise_rag_intent, route
+from .intent import IntentResult, extract_amount, mentions_foreign_market, normalise_rag_intent, route
 from .store import Store
 
 _default: dict[str, Any] = {}
@@ -452,7 +453,9 @@ async def _my_money(registry, store, token, message):
         notes.append(payments_note)
     if not reachable:
         notes.append("The budget module is offline, so some transactions show as uncategorised.")
-    if not res.get("ok") or not (res.get("rows") or res.get("title")):
+    # a card whenever the reply quotes figures (even a zero result), so the number validator can check them
+    has_figures = bool(res.get("rows")) or any(k in res for k in ("total", "current", "data_covers", "period_total_spend"))
+    if not res.get("ok") or not has_figures:
         return respond(registry, "my_money", "gateway", text, disclaimer=MONEY_DISCLAIMER, modules_used=["gateway"])
     data = {k: v for k, v in res.items() if k not in ("reply_text", "ok", "question", "notes")}
     data["notes"] = notes
@@ -461,6 +464,186 @@ async def _my_money(registry, store, token, message):
         text += " Note: " + " ".join(n for n in notes if n not in text)
     return respond(registry, "my_money", "gateway", text, cards=[{"type": "money_answer", "data": data}],
                    disclaimer=MONEY_DISCLAIMER, modules_used=["payments", "budget", "gateway"])
+
+
+def summarize_stock_screen(d: dict) -> str:
+    """Chat text built ONLY from numbers that are also in the card, so the agent's number validator can check it."""
+    picks = d.get("picks") or []
+    lines = [f"Educational screen of Indian large-cap stocks for your {d.get('band_used')} band, using the last "
+             f"{d.get('window_years')} years of prices (data as of {d.get('data_as_of')})."]
+    if d.get("band_used") != d.get("band_requested") and d.get("savings_rate_pct") is not None:
+        lines.append(f"Your band was lowered from {d.get('band_requested')} to {d.get('band_used')} because your recorded "
+                     f"savings rate is {d['savings_rate_pct']}%.")
+    elif d.get("savings_rate_pct") is None:
+        lines.append("No income was recorded, so I could not check your savings rate and used your saved band as it is.")
+    if not picks:
+        lines.append(f"No stock passes this band's risk limits in the price data I have ({d.get('with_data')} of "
+                     f"{d.get('universe_size')} stocks had enough history).")
+    else:
+        lines.append(f"{d.get('passing')} of {d.get('with_data')} stocks with enough history pass this band's limits. "
+                     "Best matches on historical risk and return:")
+        ml = d.get("ml") or {}
+        if ml.get("used"):
+            lines.append(f"The order also uses a trained model's resilience estimate: the chance that a stock's worst fall over "
+                         f"the next {ml.get('horizon_days')} trading days stays shallower than {ml.get('drawdown_limit_pct')}%.")
+        for p in picks:
+            res = f", resilience estimate {p['resilience_pct']}%" if p.get("resilience_pct") is not None else ""
+            lines.append(f"- {p['name']} ({p['sector']}): beta {p['beta']:.2f}, volatility {p['vol_pct']}%, "
+                         f"worst fall {p['drawdown_pct']}%{res}.")
+    lines.append("This is a screen of past data, not a recommendation to buy or sell any security.")
+    return "\n".join(lines)
+
+
+async def _stock_screen(registry, store, token, message):
+    if not token:
+        return login_required(registry, "stock_screen", "investments")
+    uid = await identify(registry, token)
+    saved = store.get_band(uid)
+    if not saved:
+        return respond(registry, "stock_screen", "investments",
+                       "I need your risk profile before I can screen stocks for you. It takes about two minutes: "
+                       "eight questions on the Invest page.",
+                       cards=[{"type": "risk_questionnaire", "data": {"href": "/invest"}}], disclaimer=config.DISCLAIMER)
+    rate, note = None, None
+    try:
+        analysis, _ = await analyze_user(registry, token, store=store)
+        s = (analysis or {}).get("summary") or {}
+        income = _num(s, "total_income")
+        if income is not None and income > 0:
+            rate = _num(s, "savings_rate_pct")
+    except (ModuleOffline, UpstreamError):
+        note = "The budget module was not reachable, so I could not adjust for your savings rate."
+    body: dict = {"band": saved["band"], "n": 5}
+    if rate is not None:
+        body["savings_rate_pct"] = rate
+    reply = await registry.investments.request("POST", "/screen-stocks", json_body=body)
+    if reply.status == 409:
+        return respond(registry, "stock_screen", "investments",
+                       "The stock price data has not been downloaded yet, so I can't screen stocks. The project owner can "
+                       "download it once with: python -m src.phase3.stock_screen --refresh", disclaimer=config.DISCLAIMER)
+    if reply.status >= 400 or not isinstance(reply.data, dict):
+        raise UpstreamError("investments", reply.status, "stock screen failed")
+    d = reply.data
+    text = summarize_stock_screen(d)
+    if note:
+        text += " Note: " + note
+    return respond(registry, "stock_screen", "investments", text,
+                   cards=[{"type": "stock_screen", "data": {**d, "note": note}}],
+                   disclaimer=d.get("disclaimer") or config.DISCLAIMER, modules_used=["budget", "investments"])
+
+
+def _today():
+    return date.today()
+
+
+def summarize_savings_plan(p: dict) -> str:
+    """Chat text built ONLY from numbers that are also in the card, so the agent's number validator can check it.
+    (No numbered steps and no example amounts: every digit in the text must come from the card.)"""
+    b, ms, ef = p.get("basis"), p.get("monthly_saving"), p.get("emergency_fund")
+    lines: list[str] = []
+    if b and b.get("income_known"):
+        head = (f"From your own records for {b['period_label']} ({b['months_used']} month(s) of data): you earned about "
+                f"{inr(b['avg_income'])} and spent about {inr(b['avg_spend'])} a month, ")
+        if b["avg_surplus"] >= 0:
+            lines.append(head + f"leaving about {inr(b['avg_surplus'])} ({b['savings_rate_pct']}% savings rate).")
+        else:
+            lines.append(head + f"so you spend about {inr(b['avg_shortfall'])} more than you earn each month "
+                                f"({b['savings_rate_abs_pct']}% of your income).")
+        if b.get("partial_month_excluded"):
+            lines.append("The current month is not finished, so I left it out.")
+        elif b.get("only_partial_month"):
+            lines.append("Only the current, unfinished month has data, so these averages may change.")
+    elif b:
+        lines.append(f"Your records show spending of about {inr(b['avg_spend'])} a month but no income, so I cannot work out "
+                     "your surplus.")
+    if p.get("status") == "no_surplus":
+        if b and b.get("income_known"):
+            lines.append("That leaves too little to set aside a regular amount safely, so a savings plan would not help yet. "
+                         "Review your spending on the Budget page, or tell me how much you can save each month.")
+        else:
+            lines.append("Add your income as an entry or import a bank statement, or tell me how much you can save each "
+                         "month, and I will compare your options.")
+        return "\n".join(lines)
+
+    for w in p.get("warnings") or []:
+        if w["code"] == "requested_above_surplus" and b and b.get("avg_surplus") is not None:
+            if b["avg_surplus"] > 0:
+                lines.append(f"Note: the amount you named is more than your average surplus of {inr(b['avg_surplus'])}, "
+                             "so it may be hard to keep up.")
+            else:
+                lines.append("Note: your records show no monthly surplus right now, so this amount would have to come from "
+                             "cutting spending or from money you already hold.")
+        elif w["code"] == "tenure_adjusted":
+            lines.append(f"I changed the tenure from {w['requested_months']} to {w['used_months']} months, the range I can model.")
+        elif w["code"] == "amount_ignored":
+            lines.append("The monthly amount you typed was outside what I can model, so I ignored it.")
+    if not b:
+        lines.append("I have no income or spending records for you yet, so this uses only the amount you named.")
+    if ms["source"] == "recommended":
+        lines.append(f"I suggest saving {inr(ms['amount'])} a month: {ms['recommended_share_pct']}% of that surplus, keeping the "
+                     "rest as slack for months that cost more.")
+    else:
+        lines.append(f"Using the {inr(ms['amount'])} a month you named.")
+    lines.append(f"Over {p['tenure_months']} months that puts {inr(p['total_deposited'])} aside.")
+    if ef:
+        tail = (" which is longer than this whole plan, so for now keep all of it where you can reach it quickly."
+                if ef["fills_whole_plan"] else ", so once that is done the rest can go into a fixed-tenure option.")
+        lines.append(f"First, safety: an emergency fund of {ef['months_of_spending']} months of spending is {inr(ef['target'])}. "
+                     f"At {inr(ms['amount'])} a month that takes about {ef['months_to_build']} months," + tail +
+                     " I cannot see money you already hold elsewhere, so skip this if you already have such a fund.")
+    lines.append(f"Here is what that monthly amount grows to over {p['tenure_months']} months, before tax:")
+    access = {"savings_account": "Instant access.", "liquid_fund": "Quick access; returns are not guaranteed.",
+              "recurring_deposit": "Locked in; leaving early usually costs a penalty."}
+    for o in p["options"]:
+        if o["rate_you_set"]:
+            body = f"{inr(o['maturity_typical'])} at your rate of {o['rate_typical_pct']}%"
+        else:
+            body = (f"{inr(o['maturity_typical'])} at a typical {o['rate_typical_pct']}% (from {inr(o['maturity_low'])} at "
+                    f"{o['rate_low_pct']}% to {inr(o['maturity_high'])} at {o['rate_high_pct']}%)")
+        lines.append(f"- {o['label']}: {body}. {access[o['key']]}")
+    by_key = {o["key"]: o for o in p["options"]}
+    first, second = by_key[p["liquid_ranking"][0]], by_key[p["liquid_ranking"][1]]
+    lines.append(f"For high interest, a short tenure and quick access, the best fit by typical maturity among the options you can "
+                 f"leave without a penalty is the {first['label'].lower()} ({inr(first['maturity_typical'])}), ahead of the "
+                 f"{second['label'].lower()} ({inr(second['maturity_typical'])}).")
+    d = p["lock_in_difference"]
+    if d["rd_is_higher"]:
+        lines.append(f"The recurring deposit would end {inr(d['amount_abs'])} higher at these rates but locks the money, so it "
+                     "suits only money you are sure you will not need during the tenure.")
+    else:
+        lines.append(f"The recurring deposit would end {inr(d['amount_abs'])} lower at these rates and locks the money, so it "
+                     f"does not beat the {first['label'].lower()} here.")
+    lines.append("These rates are assumptions, not quotes. Type your own, for example \"recurring deposit at 7%\", or check the "
+                 "current rate with your bank or fund house before you decide.")
+    return "\n".join(lines)
+
+
+async def _savings_plan(registry, store, token, message):
+    if not token:
+        return login_required(registry, "savings_plan", "payments")
+    uid = await identify(registry, token)
+    entries = store.list_entries(uid)
+    payments, note = [], None
+    try:
+        payments, _ = await fetch_completed_transactions(registry, token)
+    except ModuleOffline:
+        note = "The payments module is offline, so simulated payments are not included."
+    txns = moneyq.normalise_sources([], entries, payments)
+    req = savings_plan.parse_request(message)
+    base = savings_plan.baseline(txns, _today())
+    if base is None and req["monthly"] is None:
+        return respond(registry, "savings_plan", "gateway",
+                       "I can't see any income or spending in your records yet, so I have nothing to base a plan on. Add your "
+                       "income and spending as entries or import a bank statement, or tell me how much you can save each month "
+                       "and I will compare your options.", disclaimer=savings_plan.DISCLAIMER, modules_used=["gateway"])
+    plan = savings_plan.build_plan(base, req["monthly"], req["tenure_months"], req["rates"])
+    plan["note"] = note
+    plan["data_sources"] = {"entries": len(entries), "payments": len(payments)}
+    text = summarize_savings_plan(plan)
+    if note:
+        text += " Note: " + note
+    return respond(registry, "savings_plan", "gateway", text, cards=[{"type": "savings_plan", "data": plan}],
+                   disclaimer=savings_plan.DISCLAIMER, modules_used=["payments", "gateway"])
 
 
 async def _list_beneficiaries(registry, token) -> list[dict]:
@@ -696,6 +879,14 @@ OUT_OF_SCOPE_REPLY = (
     "or list your upcoming bills.")
 
 
+FOREIGN_MARKET_REPLY = (
+    "I can't recommend individual US stocks. My investing tools only cover Indian mutual funds, so I'd rather "
+    "not show you an Indian allocation as if it answered a US-stock question. For overseas investing, look at "
+    "the stock's or ETF's factsheet and your broker's rules; Indian residents also face RBI limits (LRS) and "
+    "tax rules on foreign holdings. I can explain how diversification, volatility and risk bands work, or show "
+    "your educational allocation for your saved risk band.")
+
+
 # ---------------------------------------------------------------- entry point
 async def run_intent(registry: Registry, store: Store, message: str, history: list, token: str | None,
                      result: IntentResult) -> dict:
@@ -704,6 +895,8 @@ async def run_intent(registry: Registry, store: Store, message: str, history: li
     try:
         if intent == "small_talk":
             return respond(registry, "small_talk", "gateway", SMALL_TALK_REPLY)
+        if intent in ("investment_reco", "out_of_scope", "knowledge_qa", "stock_screen") and mentions_foreign_market(message):
+            return respond(registry, "out_of_scope", "gateway", FOREIGN_MARKET_REPLY)
         if intent in ("out_of_scope",) or result.confidence < 0.6:
             return await _with_second_opinion(registry, store, message, history, token, result)
         return await _dispatch(registry, store, intent, message, history, token, result)
@@ -742,6 +935,10 @@ async def _dispatch(registry, store, intent, message, history, token, result, pr
         return await _loan(registry, message)
     if intent == "my_money":
         return await _my_money(registry, store, token, message)
+    if intent == "stock_screen":
+        return await _stock_screen(registry, store, token, message)
+    if intent == "savings_plan":
+        return await _savings_plan(registry, store, token, message)
     return respond(registry, "out_of_scope", "gateway", OUT_OF_SCOPE_REPLY)
 
 

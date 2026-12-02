@@ -1,0 +1,12 @@
+Savings planner: copy these files over the same paths in your project (keeping the folder layout):
+
+  src\phase6\savings_plan.py          NEW
+  tests\test_savings_plan.py          NEW
+  src\phase6\intent.py                REPLACE (new savings_plan rule before savings_product_rule, INTENTS, alias, 9 test utterances)
+  src\phase6\orchestrator.py          REPLACE (_savings_plan, summarize_savings_plan, _today, dispatch branch)
+  tests\test_my_money.py              REPLACE (one old test changed on purpose, see below)
+  frontend\components\ChatCards.tsx   REPLACE (new "savings_plan" card)
+
+Only if you have edited these files since you made planner_files.zip, merge by hand instead of replacing.
+Then:  python -m pytest -q      (expect 251 + 19 new = 270 passed)
+Restart the gateway and the Next.js dev server, then ask the same question again.

@@ -51,7 +51,9 @@ def _snippet(t: str, n: int) -> str:
 
 
 def _best_sentences(text: str, query: str, max_sent: int = 3, max_chars: int = 650) -> str:
-    sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n+", text) if len(s.split()) >= 4]
+    # PDF line wraps are not sentence breaks ("Liquid / Overnight / Money\nMarket Funds: ..."), so join them first
+    text = re.sub(r"[ \t]*\n[ \t]*(?!\n)", " ", text)
+    sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n{2,}", text) if len(s.split()) >= 4]
     if not sents:
         return _snippet(text, max_chars)
     q = set(tokenize(query))
@@ -218,8 +220,16 @@ def answer_question(question: str, history: list[dict] | None = None, source: st
     if llm_obj is not None:
         if llm_obj.available:
             try:
-                text = llm_obj.chat(_build_messages(rq, chunks))
+                msgs = _build_messages(rq, chunks)
+                text = llm_obj.chat(msgs)
                 ok, why, cleaned, cited = _validate(text, chunks)
+                if why == "no_valid_citations" and cleaned:
+                    # small local models often answer correctly but forget the markers: ask once more
+                    text = llm_obj.chat(msgs + [
+                        {"role": "assistant", "content": text},
+                        {"role": "user", "content": "Rewrite that answer. Use only the passages and put the passage number "
+                                                    "in square brackets after every sentence, like [1] or [2]. Do not add anything new."}])
+                    ok, why, cleaned, cited = _validate(text, chunks)
                 if why == "model_not_found":
                     return _finish(base, "refused_not_found", _refusal_body(retriever, ic), [], ids, "generated", t0,
                                    fallback_reason="model_said_not_found")

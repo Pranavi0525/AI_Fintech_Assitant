@@ -187,7 +187,7 @@ LLM_BASE_URL = _env("LLM_BASE_URL") or ("http://localhost:11434/v1" if LLM_PROVI
 LLM_MODEL = _env("LLM_MODEL") or ("llama3.2" if LLM_PROVIDER == "ollama" else "")
 LLM_API_KEY = _env("LLM_API_KEY")   # never printed or logged
 LLM_DELAY_SECONDS = _env_float("LLM_DELAY_SECONDS", 1.0)
-LLM_TIMEOUT = _env_float("LLM_TIMEOUT", 45.0)
+LLM_TIMEOUT = _env_float("LLM_TIMEOUT", 90.0)
 LLM_MAX_RETRIES = int(_env_float("LLM_MAX_RETRIES", 3))
 LLM_MAX_TOKENS = 400
 LLM_TEMPERATURE = 0.0

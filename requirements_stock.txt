@@ -1,0 +1,6 @@
+# Stock screener + ML resilience ranker. Install inside the venv:  pip install -r requirements_stock.txt
+yfinance>=0.2.40
+scikit-learn>=1.4
+joblib>=1.3
+lightgbm>=4.3        # optional: if pip cannot install it on your Python, the ranker automatically uses scikit-learn instead
+# mlflow>=2.12       # optional: only for  python -m src.phase3.stock_ranker --train --mlflow
