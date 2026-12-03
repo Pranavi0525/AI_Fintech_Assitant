@@ -131,46 +131,9 @@ passages, and fall back to showing the retrieved passages ("Retrieval-only mode"
 
 Each diagram below shows one workflow end to end. They are simplified to the steps that matter for understanding the design.
 
-### 1. Deployment view (Docker Compose)
 
-```mermaid
-flowchart TB
-  BR[Browser]
-  YF[Yahoo Finance]
-  subgraph HOST["Your computer or a VM"]
-    OL["Ollama :11434<br/>llama3.2"]
-    VOL[("Mounted folders<br/>data, models, reports")]
-    subgraph NET["Docker Compose private network"]
-      FE["frontend :3000"]
-      GW["gateway :8010"]
-      FR["fraud :8000"]
-      BU["budget :8001"]
-      IN["investments :8002"]
-      AS["assistant :8003"]
-      PA["payments :8004"]
-      SR["stock-refresh job"]
-    end
-  end
-  BR -->|published port 3000: pages| FE
-  BR -->|published port 8010: API calls| GW
-  GW --> FR
-  GW --> BU
-  GW --> IN
-  GW --> AS
-  GW --> PA
-  PA --> FR
-  PA --> BU
-  AS -->|host.docker.internal| OL
-  SR -->|daily prices| YF
-  SR --> VOL
-  IN --> VOL
-  AS --> VOL
-  FR --> VOL
-```
-Only the frontend and the gateway are published. The browser loads pages from the frontend and then calls the gateway directly (the gateway address is baked into the frontend at build time).
-Every other service is reachable only from inside the network.
 
-### 2. Chat request lifecycle
+### 1. Chat request lifecycle
 
 ```mermaid
 sequenceDiagram
@@ -197,7 +160,7 @@ sequenceDiagram
   FE-->>U: shows the card, and payments wait for the Confirm button
 ```
 
-### 3. Intent routing (simplified)
+### 2. Intent routing (simplified)
 
 ```mermaid
 flowchart TD
@@ -220,7 +183,7 @@ flowchart TD
   SECOND -->|it cannot| OOS[out_of_scope reply]
 ```
 
-### 4. LangGraph agent graph
+### 3. LangGraph agent graph
 
 ```mermaid
 stateDiagram-v2
@@ -236,7 +199,7 @@ stateDiagram-v2
 ```
 `confirm` documents the rule that payments need the Confirm button; it is not a graph interrupt.
 
-### 5. Payment workflow
+### 4. Payment workflow
 
 ```mermaid
 sequenceDiagram
@@ -273,7 +236,7 @@ sequenceDiagram
   AD->>PA: verify the audit chain
 ```
 
-### 6. Knowledge assistant (RAG) pipeline
+### 5. Knowledge assistant (RAG) pipeline
 
 ```mermaid
 flowchart TD
@@ -290,7 +253,7 @@ flowchart TD
   CHK2 -->|no| FALL["Retrieval-only mode: show passages + the reason"]
 ```
 
-### 7. Stock data refresh and retrain (operations workflow)
+### 6. Stock data refresh and retrain (operations workflow)
 
 ```mermaid
 flowchart TD
@@ -308,7 +271,7 @@ flowchart TD
   OK -->|no| OLD[Restore the previous model]
 ```
 
-### 8. Stock screen workflow (one chat message)
+### 7. Stock screen workflow (one chat message)
 
 ```mermaid
 flowchart TD
@@ -324,7 +287,7 @@ flowchart TD
   I --> J["Number validator, then reply with the educational-screen note"]
 ```
 
-### 9. Bank statement import
+### 8. Bank statement import
 
 ```mermaid
 flowchart TD
@@ -338,7 +301,7 @@ flowchart TD
   CAT --> USE["Used by Dashboard, Budget, Yearly, Ask-my-money, savings plan"]
 ```
 
-### 10. Where your money data comes from
+### 9. Where your money data comes from
 
 ```mermaid
 flowchart LR
