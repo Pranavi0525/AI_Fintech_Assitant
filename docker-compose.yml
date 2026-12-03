@@ -1,0 +1,150 @@
+# FinAvatar: all services in containers.
+#   docker compose build             (first time ~15 minutes: installs all Python packages; builds the backend image once)
+#   docker compose up -d             (starts everything)
+# Open http://localhost:3000.  Only the frontend (3000) and gateway (8010) are published to your computer;
+# the other services talk to each other on the private compose network.
+# To open each service's /docs page for debugging:  docker compose -f docker-compose.yml -f docker-compose.debug.yml up
+#
+# Needs a .env next to this file (see .env.example) with JWT_SECRET and FERNET_KEY.
+# Ollama keeps running on your computer (not in Docker); containers reach it at host.docker.internal.
+
+# ONE service (fraud) builds the shared backend image; every other Python service just uses it. (Having every service
+# build the same image name in parallel fails with: image "finavatar-backend:latest": already exists.)
+x-backend: &backend
+  image: finavatar-backend:latest
+  pull_policy: never                           # never try to download it: it is built locally by "docker compose build"
+  restart: unless-stopped
+  extra_hosts:
+    - "host.docker.internal:host-gateway"      # lets Linux hosts resolve host.docker.internal too
+
+x-healthcheck: &health
+  interval: 15s
+  timeout: 5s
+  retries: 5
+
+services:
+  fraud:
+    <<: *backend
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    command: ["python", "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    volumes:
+      - ./models:/app/models:ro
+      - ./data:/app/data
+    healthcheck:
+      <<: *health
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/health"]
+      start_period: 40s
+
+  budget:
+    <<: *backend
+    command: ["python", "-m", "uvicorn", "app.budget_main:app", "--host", "0.0.0.0", "--port", "8001"]
+    volumes:
+      - ./models:/app/models:ro
+      - ./data:/app/data
+    healthcheck:
+      <<: *health
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8001/health"]
+      start_period: 40s
+
+  investments:
+    <<: *backend
+    command: ["python", "-m", "uvicorn", "app.investments_main:app", "--host", "0.0.0.0", "--port", "8002"]
+    volumes:
+      - ./models:/app/models:ro
+      - ./data:/app/data
+      - ./reports:/app/reports
+    healthcheck:
+      <<: *health
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8002/health"]
+      start_period: 40s
+
+  assistant:
+    <<: *backend
+    command: ["python", "-m", "uvicorn", "app.assistant_main:app", "--host", "0.0.0.0", "--port", "8003"]
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-ollama}
+      LLM_MODEL: ${LLM_MODEL:-llama3.2}
+      LLM_BASE_URL: ${DOCKER_LLM_BASE_URL:-http://host.docker.internal:11434/v1}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+    volumes:
+      - ./data:/app/data
+      - ./reports:/app/reports
+    healthcheck:
+      <<: *health
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8003/health"]
+      start_period: 120s                       # loads the retrieval index and embedding model
+
+  payments:
+    <<: *backend
+    command: ["python", "-m", "uvicorn", "app.payments_main:app", "--host", "0.0.0.0", "--port", "8004"]
+    environment:
+      APP_ENV: production                      # refuse to start without real secrets instead of inventing dev keys
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env (python scripts/gen_secrets.py)}
+      FERNET_KEY: ${FERNET_KEY:?Set FERNET_KEY in .env (python scripts/gen_secrets.py)}
+      FRAUD_API_URL: http://fraud:8000
+      BUDGET_API_URL: http://budget:8001
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      fraud: {condition: service_healthy}
+      budget: {condition: service_healthy}
+    healthcheck:
+      <<: *health
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8004/health"]
+      start_period: 30s
+
+  gateway:
+    <<: *backend
+    command: ["python", "-m", "uvicorn", "app.gateway_main:app", "--host", "0.0.0.0", "--port", "8010"]
+    ports:
+      - "8010:8010"
+    environment:
+      FRAUD_API_URL: http://fraud:8000
+      BUDGET_API_URL: http://budget:8001
+      INVEST_API_URL: http://investments:8002
+      RAG_API_URL: http://assistant:8003
+      PAYMENTS_API_URL: http://payments:8004
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+      CHAT_RATE_MAX: ${CHAT_RATE_MAX:-20}
+      LOGIN_RATE_MAX: ${LOGIN_RATE_MAX:-10}
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      fraud: {condition: service_healthy}
+      budget: {condition: service_healthy}
+      investments: {condition: service_healthy}
+      assistant: {condition: service_healthy}
+      payments: {condition: service_healthy}
+    healthcheck:
+      <<: *health
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8010/health"]
+      start_period: 30s
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_BASE: ${NEXT_PUBLIC_API_BASE:-http://127.0.0.1:8010}
+    image: finavatar-frontend:latest
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      gateway: {condition: service_healthy}
+    healthcheck:
+      <<: *health
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/"]
+      start_period: 20s
+
+  # Keeps the stock price cache fresh: every weekday 16:30 India time (+ once at start-up if the last run is old),
+  # validates each download before it replaces cached data, retrains the ranker weekly, writes
+  # reports/stock_data_health.json.  Needs internet access.
+  stock-refresh:
+    <<: *backend
+    command: ["python", "-m", "src.phase3.stock_refresh", "--daemon", "--catch-up", "--at", "16:30"]
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./reports:/app/reports

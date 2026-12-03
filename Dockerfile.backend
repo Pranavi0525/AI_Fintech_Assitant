@@ -1,0 +1,36 @@
+# One image for all Python services (fraud, budget, investments, assistant, payments, gateway, stock-refresh).
+# Each service in docker-compose.yml starts the same image with a different command.
+# Code goes in the image; data/, models/ and reports/ are mounted from the host (they are large and change daily).
+FROM python:3.12-slim
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+WORKDIR /app
+
+# libgomp1: needed by lightgbm/xgboost.  curl: used by the compose healthchecks.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libgomp1 curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Dependencies first, so editing code does not reinstall them.
+COPY requirements.txt requirements_phase2.txt requirements_phase3.txt requirements_phase4.txt.txt \
+     requirements_phase4_lc.txt requirements_phase5.txt requirements_phase6.txt requirements_stock.txt ./
+RUN pip install \
+      -r requirements.txt -r requirements_phase2.txt -r requirements_phase3.txt -r requirements_phase4.txt.txt \
+      -r requirements_phase4_lc.txt -r requirements_phase5.txt -r requirements_phase6.txt -r requirements_stock.txt
+
+COPY app ./app
+COPY src ./src
+
+# Run as a normal user, not root. data/, models/ and reports/ are created here and normally replaced by mounts.
+RUN useradd --create-home --uid 10001 appuser \
+    && mkdir -p /app/data /app/models /app/reports \
+    && chown -R appuser /app
+USER appuser
+
+EXPOSE 8000
+# Default command = the fraud service; compose overrides it per service.
+CMD ["python", "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

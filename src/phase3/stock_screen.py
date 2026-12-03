@@ -63,7 +63,7 @@ BAND_RULES: Dict[str, dict] = {
 # (savings-rate below this %, highest band allowed). First match wins.
 SAVINGS_CAPS = [(10.0, "Moderately Conservative"), (20.0, "Moderate")]
 SECTOR_CAP = 2
-ML_WEIGHT = 0.35     # share of the final score that comes from the ML resilience estimate (rules keep 65%)
+ML_WEIGHT = 0.10     # share of the final score from the ML resilience estimate (rules keep 90%); experimental: walk-forward AUC was only 0.541
 RF_DEFAULT = 0.065   # fallback risk-free proxy when the repo-rate series is unavailable
 
 
@@ -237,11 +237,45 @@ def _ml_for_cache(table: pd.DataFrame):
         return None, None
 
 
-def screen_from_cache(band: str, n: int = 5, savings_rate_pct: Optional[float] = None) -> dict:
+_INPUT_CACHE: dict = {"key": None, "value": None}
+
+
+def _cache_key() -> tuple:
+    """Changes whenever a cached price file, the universe override or the trained model changes (name, mtime, size)."""
+    from pathlib import Path
+    files = sorted(cfg.PROCESSED_DIR.glob("yf_*.csv"))
+    files.append(cfg.DATA_DIR / "stocks" / "universe.json")
+    try:
+        from src.phase3 import stock_ranker as _sr
+        files.append(Path(_sr.MODEL_PATH))
+    except Exception:  # noqa: BLE001
+        pass
+    key = [id(metrics_table), id(_ml_for_cache)]
+    for p in files:
+        try:
+            st = p.stat()
+            key.append((p.name, st.st_mtime_ns, st.st_size))
+        except OSError:
+            key.append((p.name, 0, 0))
+    return tuple(key)
+
+
+def _cached_inputs():
+    """(table, ml, info) for the screen. Recomputed only when the underlying files change, so every user's chat message
+    does not re-read ~40 CSVs and re-score the model. The screen itself never mutates these objects."""
+    key = _cache_key()
+    if _INPUT_CACHE["key"] == key and _INPUT_CACHE["value"] is not None:
+        return _INPUT_CACHE["value"]
     table = metrics_table()
     if table.empty:
         raise FileNotFoundError("No cached price data. Run once (needs internet): python -m src.phase3.stock_screen --refresh")
     ml, info = _ml_for_cache(table)
+    _INPUT_CACHE.update(key=key, value=(table, ml, info))
+    return table, ml, info
+
+
+def screen_from_cache(band: str, n: int = 5, savings_rate_pct: Optional[float] = None) -> dict:
+    table, ml, info = _cached_inputs()
     return screen(band, table, n=n, savings_rate_pct=savings_rate_pct, ml=ml, ml_info=info)
 
 

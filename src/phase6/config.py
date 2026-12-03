@@ -62,8 +62,14 @@ MODULES: dict[str, ModuleSpec] = {
 HEALTH_TIMEOUT = _env_float("HEALTH_TIMEOUT", 2.5)
 RETRIES = 1  # one retry, only for connection failures and 502/503/504
 
-# Browser origins allowed to call the gateway. Fixed on purpose: not configurable.
-CORS_ORIGINS = ["http://localhost:3000", "http://127.0.0.1:3000"]
+# Browser origins allowed to call the gateway. Default: the local frontend. Set CORS_ORIGINS=a,b in the environment for
+# another address. A wildcard is never accepted.
+def _parse_origins(raw: str) -> list[str]:
+    out = [o.strip().rstrip("/") for o in raw.split(",") if o.strip() and o.strip() != "*"]
+    return out or ["http://localhost:3000", "http://127.0.0.1:3000"]
+
+
+CORS_ORIGINS = _parse_origins(os.getenv("CORS_ORIGINS", ""))
 
 # Rate limits: (max requests, per seconds)
 CHAT_RATE = (_env_int("CHAT_RATE_MAX", 20), 60)

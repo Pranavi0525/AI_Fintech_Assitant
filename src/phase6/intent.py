@@ -224,6 +224,16 @@ _INVEST_PLAN_RULES = [
 ]
 
 
+# "screen stocks for a moderate investor": screening words and risk-band words also mean a stock screen request
+_STOCK_SCREEN = re.compile(r"\b(?:screen\w*|filter\w*|shortlist\w*)\b|\b(?:conservative|moderate|aggressive|balanced)\s+(?:investor|risk|band|profile)\b")
+
+
+# short personal savings asks: "plan my savings", "how much can I save every month"
+_PLAN_SHORT = re.compile(r"\bplan (?:my|our) (?:savings?|money|surplus)\b|\bhow much (?:can|could|should|do) i (?:save|put aside|set aside)\b")
+# long-horizon goals ("save for retirement", "in 5 years") belong to the investment planner, not this rule
+_PLAN_LONG_GOAL = re.compile(r"\b(?:retire\w*|lakhs?|lacs?|crores?|years?|yrs?)\b")
+
+
 def route(message: str) -> IntentResult:
     t = normalise(message)
     if not t:
@@ -265,12 +275,16 @@ def route(message: str) -> IntentResult:
             and (not knowledge_start or _PLAN_STRONG_OWN.search(t)):
         return IntentResult("savings_plan", 0.85, "savings_plan_rule")
 
+    # short personal savings asks -> the planner, from the user's own records
+    if not knowledge_start and _PLAN_SHORT.search(t) and not _PLAN_LONG_GOAL.search(t):
+        return IntentResult("savings_plan", 0.8, "savings_plan_short_rule")
+
     # product-type savings questions (savings plan / FD / RD / liquid fund, interest, tenure, liquidity) are
     # answered from the documents, not from the user's own transactions.
     if _SAVINGS_PRODUCT.search(t):
         return IntentResult("knowledge_qa", 0.8, "savings_product_rule")
 
-    if not knowledge_start and _STOCK_WORDS.search(t) and (_STOCK_ASK.search(t) or _STOCK_TIMING.search(t)):
+    if not knowledge_start and _STOCK_WORDS.search(t) and (_STOCK_ASK.search(t) or _STOCK_TIMING.search(t) or _STOCK_SCREEN.search(t)):
         if _STOCK_TIMING.search(t):
             return IntentResult("knowledge_qa", 0.8, "stock_tip_to_rag")
         return IntentResult("stock_screen", 0.85, "stock_screen_rule")

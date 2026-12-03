@@ -1,0 +1,8 @@
+# Adds published ports for every service so you can open http://localhost:80xx/docs while debugging.
+#   docker compose -f docker-compose.yml -f docker-compose.debug.yml up
+services:
+  fraud:       {ports: ["8000:8000"]}
+  budget:      {ports: ["8001:8001"]}
+  investments: {ports: ["8002:8002"]}
+  assistant:   {ports: ["8003:8003"]}
+  payments:    {ports: ["8004:8004"]}

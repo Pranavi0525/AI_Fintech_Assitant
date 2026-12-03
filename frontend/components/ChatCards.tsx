@@ -244,7 +244,7 @@ export function CardView({ card, token }: { card: ChatCard; token: string | null
               <caption className="sr-only">Stocks passing the {d.band_used} band limits, best match first</caption>
               <thead className="text-xs text-muted"><tr>
                 <th className="py-1 pr-2">Stock</th><th className="pr-2 text-right">Score</th><th className="pr-2 text-right">Beta</th>
-                <th className="pr-2 text-right">Volatility</th><th className="pr-2 text-right">Worst fall</th><th className="pr-2 text-right">3y return</th><th className="text-right">Resilience</th>
+                <th className="pr-2 text-right">Volatility</th><th className="pr-2 text-right">Worst fall</th><th className="pr-2 text-right">3y return</th><th className="text-right">Resilience (experimental)</th>
               </tr></thead>
               <tbody>{picks.map((p) => (
                 <tr key={p.symbol} className="border-t border-line">
@@ -264,7 +264,7 @@ export function CardView({ card, token }: { card: ChatCard; token: string | null
           )}
           <p className="text-xs text-muted">
             {d.passing} of {d.with_data} stocks with enough history pass; {d.universe_size} screened; prices as of {d.data_as_of}. Historical risk only: not a
-            recommendation to buy or sell.{d.ml?.used ? ` Resilience = model estimate that the worst fall over the next ${d.ml.horizon_days} trading days stays under ${d.ml.drawdown_limit_pct}% (walk-forward AUC ${d.ml.walk_forward_auc ?? "n/a"}).` : ""}{d.note ? ` ${d.note}` : ""}
+            recommendation to buy or sell.{d.ml?.used ? ` Resilience (experimental) = model estimate that the worst fall over the next ${d.ml.horizon_days} trading days stays under ${d.ml.drawdown_limit_pct}% (walk-forward AUC ${d.ml.walk_forward_auc ?? "n/a"}).` : ""}{d.note ? ` ${d.note}` : ""} Band is taken from your saved risk profile.
           </p>
         </div>
       );

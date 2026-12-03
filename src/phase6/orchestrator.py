@@ -484,7 +484,7 @@ def summarize_stock_screen(d: dict) -> str:
                      "Best matches on historical risk and return:")
         ml = d.get("ml") or {}
         if ml.get("used"):
-            lines.append(f"The order also uses a trained model's resilience estimate: the chance that a stock's worst fall over "
+            lines.append(f"The order also uses an experimental trained model's resilience estimate (low weight, rules stay in charge): the chance that a stock's worst fall over "
                          f"the next {ml.get('horizon_days')} trading days stays shallower than {ml.get('drawdown_limit_pct')}%.")
         for p in picks:
             res = f", resilience estimate {p['resilience_pct']}%" if p.get("resilience_pct") is not None else ""

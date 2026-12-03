@@ -1,0 +1,339 @@
+{
+  "run_at": "2026-12-02T11:56:30+05:30",
+  "status": "degraded",
+  "newest_candle": "2026-12-02",
+  "oldest_candle": "2026-12-02",
+  "tickers": 39,
+  "updated": 40,
+  "problem_tickers": [],
+  "bad_pct": 0.0,
+  "index_ok": true,
+  "per_ticker": {
+    "^NSEI": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 4154,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    },
+    "RELIANCE.NS": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 4175,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    },
+    "ONGC.NS": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 4175,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    },
+    "BPCL.NS": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 4175,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    },
+    "COALINDIA.NS": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 3964,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    },
+    "TCS.NS": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 4175,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    },
+    "INFY.NS": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 4175,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    },
+    "HCLTECH.NS": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 4176,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    },
+    "WIPRO.NS": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 4175,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    },
+    "TECHM.NS": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 4175,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    },
+    "HDFCBANK.NS": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 4175,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    },
+    "ICICIBANK.NS": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 4175,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    },
+    "SBIN.NS": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 4175,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    },
+    "KOTAKBANK.NS": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 4175,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    },
+    "AXISBANK.NS": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 4174,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    },
+    "BAJFINANCE.NS": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 4175,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    },
+    "HINDUNILVR.NS": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 4175,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    },
+    "ITC.NS": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 4175,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    },
+    "NESTLEIND.NS": {
+      "status": "warn",
+      "action": "updated",
+      "rows": 4175,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": [
+        "one-day moves over 40% on 2010-01-08"
+      ]
+    },
+    "BRITANNIA.NS": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 4174,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    },
+    "TATACONSUM.NS": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 4175,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    },
+    "LT.NS": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 4175,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    },
+    "BHARTIARTL.NS": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 4175,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    },
+    "SUNPHARMA.NS": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 4175,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    },
+    "DRREDDY.NS": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 4175,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    },
+    "CIPLA.NS": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 4175,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    },
+    "MARUTI.NS": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 4174,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    },
+    "M&M.NS": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 4175,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    },
+    "EICHERMOT.NS": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 4175,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    },
+    "BAJAJ-AUTO.NS": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 4175,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    },
+    "TITAN.NS": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 4175,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    },
+    "ASIANPAINT.NS": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 4174,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    },
+    "ULTRACEMCO.NS": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 4175,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    },
+    "GRASIM.NS": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 4174,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    },
+    "TATASTEEL.NS": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 4175,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    },
+    "JSWSTEEL.NS": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 4175,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    },
+    "HINDALCO.NS": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 4175,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    },
+    "POWERGRID.NS": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 4175,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    },
+    "NTPC.NS": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 4175,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    },
+    "ADANIPORTS.NS": {
+      "status": "ok",
+      "action": "updated",
+      "rows": 4175,
+      "last_date": "2026-12-02",
+      "errors": [],
+      "warnings": []
+    }
+  },
+  "retrain": {
+    "ran": false,
+    "reason": "model is 0.3 days old (limit 7)"
+  }
+}

@@ -62,6 +62,9 @@ def ensure_env_keys() -> None:
         new["JWT_SECRET"] = secrets.token_urlsafe(48)
     if CRYPTO_AVAILABLE and not os.environ.get("FERNET_KEY"):
         new["FERNET_KEY"] = Fernet.generate_key().decode()
+    if new and os.environ.get("APP_ENV", "").strip().lower() == "production":
+        raise RuntimeError("APP_ENV=production but these secrets are not set in the environment: "
+                           + ", ".join(sorted(new)) + ". Generate them with: python scripts/gen_secrets.py")
     if new:
         _write_env_values(new)
         os.environ.update(new)

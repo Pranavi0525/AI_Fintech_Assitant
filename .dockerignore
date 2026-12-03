@@ -1,0 +1,19 @@
+# Keep the build context small and keep secrets out of images.
+.git
+.github
+.env
+.env.*
+!.env.example
+venv/
+.venv/
+**/__pycache__/
+**/*.pyc
+.pytest_cache/
+data/
+models/
+reports/
+notebooks/
+frontend/node_modules/
+frontend/.next/
+*.zip
+*.log

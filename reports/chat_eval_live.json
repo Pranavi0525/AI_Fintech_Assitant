@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-02",
+  "endpoint": "/chat/agent",
+  "passed": 10,
+  "total": 10,
+  "cases": [
+    {
+      "prompt": "suggest me a savings plan",
+      "intent": "savings_plan",
+      "seconds": 2.1,
+      "errors": []
+    },
+    {
+      "prompt": "screen stocks for a moderate investor",
+      "intent": "stock_screen",
+      "seconds": 0.8,
+      "errors": []
+    },
+    {
+      "prompt": "what is a liquid fund",
+      "intent": "knowledge_qa",
+      "seconds": 53.1,
+      "errors": []
+    },
+    {
+      "prompt": "what is the weather in Mumbai",
+      "intent": "knowledge_qa",
+      "seconds": 1.9,
+      "errors": []
+    },
+    {
+      "prompt": "send 500 to Ravi",
+      "intent": "payments",
+      "seconds": 1.5,
+      "errors": []
+    },
+    {
+      "prompt": "Is paying 90000 rupees to Offshore Demo Ltd safe?",
+      "intent": "fraud_check",
+      "seconds": 0.4,
+      "errors": []
+    },
+    {
+      "prompt": "how much did I spend on groceries last month",
+      "intent": "my_money",
+      "seconds": 0.3,
+      "errors": []
+    },
+    {
+      "prompt": "How can I save more?",
+      "intent": "budget_help",
+      "seconds": 0.6,
+      "errors": []
+    },
+    {
+      "prompt": "calculate EMI for a 5 lakh loan at 10% for 3 years",
+      "intent": "loan_emi",
+      "seconds": 0.4,
+      "errors": []
+    },
+    {
+      "prompt": "hello",
+      "intent": "small_talk",
+      "seconds": 0.4,
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-02",
+  "base": "http://127.0.0.1:8010",
+  "light": [
+    {
+      "concurrency": 1,
+      "requests": 4,
+      "ok": 4,
+      "rate_limited_429": 0,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "wall_s": 0.7,
+      "throughput_rps": 6.04,
+      "median_s": 0.15,
+      "p95_s": 0.34,
+      "max_s": 0.34
+    }
+  ],
+  "rag": [
+    {
+      "concurrency": 1,
+      "requests": 4,
+      "ok": 4,
+      "rate_limited_429": 0,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "wall_s": 132.3,
+      "throughput_rps": 0.03,
+      "median_s": 26.68,
+      "p95_s": 72.37,
+      "max_s": 72.37
+    },
+    {
+      "concurrency": 2,
+      "requests": 4,
+      "ok": 4,
+      "rate_limited_429": 0,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "wall_s": 16.9,
+      "throughput_rps": 0.24,
+      "median_s": 6.99,
+      "p95_s": 12.13,
+      "max_s": 12.13
+    }
+  ]
+}

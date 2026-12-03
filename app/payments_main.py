@@ -17,6 +17,13 @@ app = FastAPI(title="FinTech Assistant - Phase 5 (SIMULATED payments)", version=
 app.include_router(router)
 app.include_router(precheck_router)  # Phase 6: POST /payments/precheck (no money moves)
 
+import os as _os  # noqa: E402
+
+if _os.environ.get("APP_ENV", "").strip().lower() == "production":
+    from src.phase5 import security as _security  # noqa: E402
+
+    _security.ensure_env_keys()  # APP_ENV=production: refuse to start without real secrets (never invents dev keys)
+
 
 def _probe(base: str) -> bool:
     for path in ("/health", "/openapi.json"):

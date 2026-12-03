@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-02",
+  "tuned": {
+    "hits": 60,
+    "total": 60,
+    "misses": []
+  },
+  "new": {
+    "hits": 29,
+    "total": 30,
+    "misses": [
+      {
+        "prompt": "what is the weather in Mumbai",
+        "expected": "out_of_scope",
+        "got": "knowledge_qa"
+      }
+    ]
+  }
+}
