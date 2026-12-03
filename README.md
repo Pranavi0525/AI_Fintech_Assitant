@@ -352,20 +352,7 @@ flowchart LR
   BA --> SC["Savings rate lowers the stock-screen risk band"]
 ```
 
-### 11. Build, test and delivery workflow
 
-```mermaid
-flowchart LR
-  DEV[Developer pushes code] --> CI[GitHub Actions]
-  CI --> T1["pytest"]
-  CI --> T2["Frontend build"]
-  CI --> T3["Docker job: validate compose, build both images, import check"]
-  T1 --> OK{All pass?}
-  T2 --> OK
-  T3 --> OK
-  OK -->|yes| LOC["Local run: docker compose build, then up -d"]
-  OK -->|yes| HOST["Hosted version (planned): frontend on a Next.js host, backend on a VM with HTTPS"]
-```
 
 ---
 
